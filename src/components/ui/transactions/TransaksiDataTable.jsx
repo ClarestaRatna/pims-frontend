@@ -1,0 +1,60 @@
+import TransactionDataRow from "./TransactionDataRow";
+
+function TransactionDataTable({
+  columns = [],
+  onCheckbox,
+  headers = [],
+  dataItems = [],
+  value,
+  label,
+  actionCell,
+  message,
+}) {
+  return (
+    <div className="table-responsive border rounded bg-white">
+      <table className="table table-hover text-center align-middle mb-0">
+        <thead
+          className="table-light text-secondary"
+          style={{
+            verticalAlign: "middle",
+          }}
+        >
+          <tr>
+            {headers.map((header, index) => (
+              <th key={index}>{header}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody
+          className="table-light"
+          style={{
+            verticalAlign: "middle",
+          }}
+        >
+          {dataItems.length === 0 ? (
+            <tr>
+              <td colSpan={headers.length}>
+                {message
+                  ? message
+                  : value
+                    ? `Tidak ada item di dalam ${label} ini.`
+                    : `Silahkan pilih ${label} No. terlebih dahulu`}
+              </td>
+            </tr>
+          ) : (
+            dataItems.map((item, index) => (
+              <TransactionDataRow
+                key={item.product_id || index}
+                columns={columns}
+                item={item}
+                onCheckbox={onCheckbox}
+                actionCell={actionCell}
+              />
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+export default TransactionDataTable;
