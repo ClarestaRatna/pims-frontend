@@ -328,14 +328,7 @@ function IVForm({ mode = "add" }) {
     setListItem((prev) => {
       const newItems = selectedItems
         .filter((item) =>
-          prev.every(
-            (old) =>
-              !(
-                old.product_id === item.product_id &&
-                old.gr_id === GRID &&
-                old.unit_id === item.unit_id
-              ),
-          ),
+          prev.every((old) => old.gr_detail_id !== item.gr_detail_id),
         )
         .map((item) => {
           const hasPOPrice = !!item.price && parseFloat(item.price) > 0;
@@ -343,6 +336,7 @@ function IVForm({ mode = "add" }) {
           const price = parseFloat(item.price) || 0;
           const invoicePrice = price;
           return {
+            gr_detail_id: item.gr_detail_id,
             gr_id: GRID,
             category_name: item.category_name,
             product_id: item.product_id,
@@ -423,6 +417,7 @@ function IVForm({ mode = "add" }) {
           ? `${addedFreightInfo.freight_id} - ${addedFreightInfo.description}`
           : null,
       details: listItem.map((item) => ({
+        gr_detail_id: item.gr_detail_id,
         gr_id: item.gr_id,
         product_id: item.product_id,
         unit_id: item.unit_id,
@@ -656,9 +651,7 @@ function IVForm({ mode = "add" }) {
                 message="Pilih referensi Goods Receipt terlebih dahulu."
                 actionCell={(col, item) => {
                   const index = listItem.findIndex(
-                    (i) =>
-                      i.product_id === item.product_id &&
-                      i.gr_id === item.gr_id,
+                    (i) => i.gr_detail_id === item.gr_detail_id,
                   );
 
                   if (col === "unit_id") {
