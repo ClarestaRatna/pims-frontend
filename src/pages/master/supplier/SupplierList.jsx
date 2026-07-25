@@ -6,13 +6,15 @@ import TablePageLayout from "../../../components/layout/TablePageLayout";
 import { useNavigate } from "react-router-dom";
 import { getSuppliers } from "../../../utils/api";
 import AuthContext from "../../../contexts/AuthContext";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function SupplierList() {
   const navigate = useNavigate();
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [keyword, setKeyword] = React.useState("");
   const { refreshAccessToken } = React.useContext(AuthContext);
+
+  const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = [
     "supplier_id",

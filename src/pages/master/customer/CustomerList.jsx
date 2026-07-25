@@ -6,13 +6,15 @@ import TablePageLayout from "../../../components/layout/TablePageLayout";
 import { useNavigate } from "react-router-dom";
 import { getCustomers } from "../../../utils/api";
 import AuthContext from "../../../contexts/AuthContext";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function CustomerList() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [keyword, setKeyword] = React.useState("");
+
+  const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = ["cust_id", "cust_name", "phone", "email", "status"];
   const headers = ["No.", "Name", "Phone", "Email", "Status", "Actions"];

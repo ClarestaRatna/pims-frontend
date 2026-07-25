@@ -6,13 +6,15 @@ import TablePageLayout from "../../../components/layout/TablePageLayout";
 import { useNavigate } from "react-router-dom";
 import { getUnits } from "../../../utils/api";
 import AuthContext from "../../../contexts/AuthContext";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function UnitList() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [keyword, setKeyword] = React.useState("");
+  
+  const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = ["unit_id", "unit_name"];
   const headers = ["No.", "Name", "Action"];

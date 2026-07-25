@@ -6,13 +6,15 @@ import FilterBar from "../../../components/ui/FilterBar";
 import TablePageLayout from "../../../components/layout/TablePageLayout";
 import { useNavigate } from "react-router-dom";
 import { getProducts } from "../../../utils/api";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function ProductList() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [keyword, setKeyword] = React.useState("");
+  
+  const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = [
     "product_id",

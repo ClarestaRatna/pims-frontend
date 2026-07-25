@@ -6,13 +6,15 @@ import TablePageLayout from "../../../components/layout/TablePageLayout";
 import { useNavigate } from "react-router-dom";
 import { getBrands } from "../../../utils/api";
 import AuthContext from "../../../contexts/AuthContext";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function BrandList() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [keyword, setKeyword] = React.useState("");
+  
+  const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = ["brand_id", "brand_name"];
   const headers = ["No.", "Name", "Action"];
