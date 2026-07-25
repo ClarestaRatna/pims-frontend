@@ -13,15 +13,17 @@ import {
 } from "../../../utils/api";
 import AuthContext from "../../../contexts/AuthContext";
 import useDeleteData from "../../../hooks/useDeleteData";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function PRList() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [PRNo, changePRNumber] = React.useState("");
-  const [date, changeDate] = React.useState("");
-  const [statusPR, changeStatusPR] = React.useState("");
+
+  const [PRNo, changePRNumber] = useSearchFilter("pr_number");
+  const [date, changeDate] = useSearchFilter("pr_date");
+  const [statusPR, changeStatusPR] = useSearchFilter("pr_status");
 
   const columns = ["pr_id", "request_date", "status"];
   const headers = ["No.", "Date", "Status", "Actions"];
@@ -50,7 +52,10 @@ function PRList() {
   const filteredData = dataFilter(data, filters);
   const deleteHandler = useDeleteData(
     deletePurchaseRequisitionById,
-    (deletedId) => setData((previous) => previous.filter((item) => item.pr_id !== deletedId)),
+    (deletedId) =>
+      setData((previous) =>
+        previous.filter((item) => item.pr_id !== deletedId),
+      ),
     refreshAccessToken,
   );
   if (loading) {

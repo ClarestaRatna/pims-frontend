@@ -10,6 +10,7 @@ import SelectFilter from "../../../components/ui/SelectFilter";
 import { useNavigate } from "react-router-dom";
 import { deleteSalesOrderById, getSalesOrder } from "../../../utils/api";
 import useDeleteData from "../../../hooks/useDeleteData";
+import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function SOList() {
   const navigate = useNavigate();
@@ -17,10 +18,11 @@ function SOList() {
   const userRole = user !== null ? user.role : "";
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  const [SONo, setSONo] = React.useState("");
-  const [date, setDate] = React.useState("");
-  const [customer, setCustomer] = React.useState("");
-  const [statusSO, setStatusSO] = React.useState("");
+
+  const [SONo, setSONo] = useSearchFilter("so_number");
+  const [date, setDate] = useSearchFilter("so_date");
+  const [customer, setCustomer] = useSearchFilter("so_customer");
+  const [statusSO, setStatusSO] = useSearchFilter("so_status");
 
   const columns = ["so_id", "so_date", "cust_name", "status"];
   const headers = ["No.", "Date", "Customer", "Status", "Actions"];
