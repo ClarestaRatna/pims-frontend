@@ -143,11 +143,6 @@ export const role_menu = {
           path: "/transactions/stock-adjustment",
         },
         {
-          label: "Invoice",
-          path: "/transactions/invoice",
-          hidden: true,
-        },
-        {
           label: "Add Purchase Requisition",
           path: "/transactions/purchase-requisition/add",
           hidden: true,
@@ -188,11 +183,6 @@ export const role_menu = {
           hidden: true,
         },
         {
-          label: "Add Invoice",
-          path: "/transactions/invoice/add",
-          hidden: true,
-        },
-        {
           label: "Edit Purchase Requisition",
           path: "/transactions/purchase-requisition/edit/:id",
           hidden: true,
@@ -225,11 +215,6 @@ export const role_menu = {
         {
           label: "Edit Stock Adjustment",
           path: "/transactions/stock-adjustment/edit/:id",
-          hidden: true,
-        },
-        {
-          label: "Edit Invoice",
-          path: "/transactions/invoice/edit/:id",
           hidden: true,
         },
         {
@@ -272,11 +257,6 @@ export const role_menu = {
           path: "/transactions/stock-adjustment/view/:id",
           hidden: true,
         },
-        {
-          label: "View Invoice",
-          path: "/transactions/invoice/view/:id",
-          hidden: true,
-        },
       ],
     },
     {
@@ -288,18 +268,8 @@ export const role_menu = {
           path: "/reports/purchasing",
         },
         {
-          label: "Inventory Report",
-          path: "/reports/inventory",
-          hidden: true,
-        },
-        {
           label: "Inventory Ledger",
           path: "/reports/inventory-ledger",
-        },
-        {
-          label: "Block Stock",
-          path: "/reports/block-stock",
-          hidden: true,
         },
         {
           label: "Stock Balance",
@@ -315,18 +285,8 @@ export const role_menu = {
           hidden: true,
         },
         {
-          label: "Inventory Report Result",
-          path: "/reports/inventory/result",
-          hidden: true,
-        },
-        {
           label: "Inventory Ledger Result",
           path: "/reports/inventory-ledger/result",
-          hidden: true,
-        },
-        {
-          label: "Block Stock Result",
-          path: "/reports/block-stock/result",
           hidden: true,
         },
         {
@@ -735,18 +695,8 @@ export const role_menu = {
       icon: <FaFile />,
       items: [
         {
-          label: "Inventory Report",
-          path: "/reports/inventory",
-          hidden: true,
-        },
-        {
           label: "Inventory Ledger",
           path: "/reports/inventory-ledger",
-        },
-        {
-          label: "Block Stock",
-          path: "/reports/block-stock",
-          hidden: true,
         },
         {
           label: "Stock Balance",
@@ -757,18 +707,8 @@ export const role_menu = {
           path: "/reports/stock-adjustment",
         },
         {
-          label: "Inventory Report Result",
-          path: "/reports/inventory/result",
-          hidden: true,
-        },
-        {
           label: "Inventory Ledger Result",
           path: "/reports/inventory-ledger/result",
-          hidden: true,
-        },
-        {
-          label: "Block Stock Result",
-          path: "/reports/block-stock/result",
           hidden: true,
         },
         {
@@ -825,10 +765,6 @@ export const role_menu = {
           path: "/transactions/sales-order",
         },
         {
-          label: "Invoice",
-          path: "/transactions/invoice",
-        },
-        {
           label: "Delivery Order",
           path: "/transactions/delivery-order",
         },
@@ -838,28 +774,13 @@ export const role_menu = {
           hidden: true,
         },
         {
-          label: "Add Invoice",
-          path: "/transactions/invoice/add",
-          hidden: true,
-        },
-        {
           label: "Edit Sales Order",
           path: "/transactions/sales-order/edit/:id",
           hidden: true,
         },
         {
-          label: "Edit Invoice",
-          path: "/transactions/invoice/edit/:id",
-          hidden: true,
-        },
-        {
           label: "View Sales Order",
           path: "/transactions/sales-order/view/:id",
-          hidden: true,
-        },
-        {
-          label: "View Invoice",
-          path: "/transactions/invoice/view/:id",
           hidden: true,
         },
         {

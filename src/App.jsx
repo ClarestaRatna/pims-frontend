@@ -32,7 +32,6 @@ import PRList from "./pages/transactions/purchase-requisition/PRList";
 import DOList from "./pages/transactions/delivery-order/DOList";
 import STList from "./pages/transactions/stock-transfer/STList";
 import SAList from "./pages/transactions/stock-adjustment/SAList";
-import InvoiceList from "./pages/transactions/invoice/InvoiceList";
 import NotificationList from "./pages/notifications/NotificationList";
 
 import POForm from "./pages/transactions/purchase-order/POForm";
@@ -43,19 +42,14 @@ import PRForm from "./pages/transactions/purchase-requisition/PRForm";
 import DOForm from "./pages/transactions/delivery-order/DOForm";
 import STForm from "./pages/transactions/stock-transfer/STForm";
 import SAForm from "./pages/transactions/stock-adjustment/SAForm";
-import InvoiceForm from "./pages/transactions/invoice/InvoiceForm";
 
 import PurchaseReport from "./pages/reports/purchasing-report/PurchaseReport";
 import StockBalance from "./pages/reports/stock-balance/StockBalance";
-import InventoryReport from "./pages/reports/inventory-report/InventoryReport";
 import InventoryLedger from "./pages/reports/inventory-ledger/InvLedger";
-import BlockStock from "./pages/reports/block-stock/BlockStock";
 import AdjustmentReport from "./pages/reports/stock-adjustment-report/AdjustmentReport";
 
 import PurchaseReportResult from "./pages/reports/purchasing-report/PurchaseReportResult";
-import InventoryReportResult from "./pages/reports/inventory-report/InventoryReportResult";
 import InventoryLedgerResult from "./pages/reports/inventory-ledger/InvLedgerResult";
-import BlockStockResult from "./pages/reports/block-stock/BlockStockResult";
 import AdjustmentReportResult from "./pages/reports/stock-adjustment-report/AdjustmentReportResult";
 
 import ThemeContext from "./contexts/ThemeContext";
@@ -201,7 +195,6 @@ function App() {
             <Route path="/transactions/delivery-order" element={<DOList />} />
             <Route path="/transactions/stock-transfer" element={<STList />} />
             <Route path="/transactions/stock-adjustment" element={<SAList />} />
-            <Route path="/transactions/invoice" element={<InvoiceList />} />
 
             <Route
               path="/transactions/purchase-order/add"
@@ -295,29 +288,12 @@ function App() {
               path="/transactions/stock-adjustment/view/:id"
               element={<SAForm key="sa-view" mode="view" />}
             />
-            <Route
-              path="/transactions/invoice/add"
-              element={<InvoiceForm key="inv-add" mode="add" />}
-            />
-            <Route
-              path="/transactions/invoice/edit/:id"
-              element={<InvoiceForm key="inv-edit" mode="edit" />}
-            />
-            <Route
-              path="/transactions/invoice/view/:id"
-              element={<InvoiceForm key="inv-view" mode="view" />}
-            />
 
             {/* Rute untuk Reports */}
             <Route path="/reports/purchasing" element={<PurchaseReport />} />
             <Route
               path="/reports/purchasing/result"
               element={<PurchaseReportResult />}
-            />
-            <Route path="/reports/inventory" element={<InventoryReport />} />
-            <Route
-              path="/reports/inventory/result"
-              element={<InventoryReportResult />}
             />
             <Route path="/reports/stock-balance" element={<StockBalance />} />
             <Route
@@ -327,11 +303,6 @@ function App() {
             <Route
               path="/reports/inventory-ledger/result"
               element={<InventoryLedgerResult />}
-            />
-            <Route path="/reports/block-stock" element={<BlockStock />} />
-            <Route
-              path="/reports/block-stock/result"
-              element={<BlockStockResult />}
             />
             <Route
               path="/reports/stock-adjustment"

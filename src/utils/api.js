@@ -120,8 +120,6 @@ const postStockAdjustment = (payload, onRefresh) =>
   postAPI("/stock-adjustments", payload, onRefresh);
 const postSalesOrder = (payload, onRefresh) =>
   postAPI("/sales-orders", payload, onRefresh);
-const postInvoice = (payload, onRefresh) =>
-  postAPI("/invoices", payload, onRefresh);
 
 // GET: menampilkan data
 const getAPI = async (endpoint, onRefresh, params = {}) => {
@@ -192,10 +190,6 @@ const getStockAdjustment = async (params, onRefresh) => {
 };
 const getSalesOrder = (params, onRefresh) =>
   getAPI("/sales-orders", onRefresh, params);
-const getInvoices = (params, onRefresh) =>
-  getAPI("/invoices", onRefresh, params).then(
-    (response) => response.data.invoices,
-  );
 
 // GET : menampilkan data spesifik
 const getAPIById = async (endpoint, id, onRefresh) => {
@@ -242,28 +236,14 @@ const getStockAdjustmentById = (id, onRefresh) =>
   getAPIById("/stock-adjustments", id, onRefresh);
 const getSalesOrderById = (id, onRefresh) =>
   getAPIById("/sales-orders", id, onRefresh);
-const getInvoiceById = (id, onRefresh) =>
-  getAPIById("/invoices", id, onRefresh);
 
 const getSOAvailableItemsForDO = (so_id, onRefresh) =>
   getAPIById("/delivery-orders/so-reference", so_id, onRefresh);
-const getSOItemsForInvoice = (so_id, onRefresh) =>
-  getAPIById("/invoices/so-reference", so_id, onRefresh);
-const getDOItemsForInvoice = (do_id, onRefresh) =>
-  getAPIById("/invoices/do-reference", do_id, onRefresh);
 const getSalesOrderByCust = (cust_id, onRefresh) =>
   getAPI("/sales-orders", onRefresh, { cust_id }).then((res) => res.data.so);
 const getDeliveryOrderByCust = (cust_id, onRefresh) =>
   getAPI("/delivery-orders", onRefresh, { cust_id }).then(
     (res) => res.data.deliveryOrders,
-  );
-const getSOsForInvoice = (cust_id, onRefresh) =>
-  getAPIById("/invoices/so-by-customer", cust_id, onRefresh).then(
-    (res) => res.data.items,
-  );
-const getDOsForInvoice = (cust_id, onRefresh) =>
-  getAPIById("/invoices/do-by-customer", cust_id, onRefresh).then(
-    (res) => res.data.items,
   );
 const getPOItemsForGR = (po_id, onRefresh) =>
   getAPIById("/goods-receipts/po-reference", po_id, onRefresh);
@@ -355,8 +335,6 @@ const putStockAdjustmentById = (id, payload, onRefresh) =>
   putAPIById("/stock-adjustments", id, payload, onRefresh);
 const putSalesOrderById = (id, payload, onRefresh) =>
   putAPIById("/sales-orders", id, payload, onRefresh);
-const putInvoiceById = (id, payload, onRefresh) =>
-  putAPIById("/invoices", id, payload, onRefresh);
 
 // PATCH: mengubah status data
 const patchAPIStatus = async (endpoint, id, status, onRefresh) => {
@@ -460,8 +438,6 @@ const deleteStockAdjustmentById = (id, onRefresh) =>
   deleteAPIById("/stock-adjustments", id, onRefresh);
 const deleteSalesOrderById = (id, onRefresh) =>
   deleteAPIById("/sales-orders", id, onRefresh);
-const deleteInvoiceById = (id, onRefresh) =>
-  deleteAPIById("/invoices", id, onRefresh);
 const deleteUnitConversionById = (product_id, conversion_id, onRefresh) =>
   deleteAPIById(
     `/products/${product_id}/conversions`,
@@ -474,14 +450,10 @@ const getPurchasingReport = (params, onRefresh) =>
   getAPI("/reports/purchasing", onRefresh, params || {});
 const getFreightReport = (params, onRefresh) =>
   getAPI("/reports/freight", onRefresh, params || {});
-const getInventoryReport = (params, onRefresh) =>
-  getAPI("/reports/inventory", onRefresh, params || {});
 const getStockBalance = (onRefresh) =>
   getAPI("/reports/stock-balance", onRefresh, {});
 const getInventoryLedgerReport = (params, onRefresh) =>
   getAPI("/reports/inventory-ledger", onRefresh, params || {});
-const getBlockStockReport = (params, onRefresh) =>
-  getAPI("/reports/block-stock", onRefresh, params || {});
 const getStockAdjustmentReport = (params, onRefresh) =>
   getAPI("/reports/stock-adjustments", onRefresh, params || {});
 
@@ -568,7 +540,6 @@ export {
   postGoodsReceipt,
   postStockAdjustment,
   postSalesOrder,
-  postInvoice,
   postFreight,
 };
 
@@ -582,7 +553,6 @@ export {
   getGoodsReceipt,
   getStockAdjustment,
   getSalesOrder,
-  getInvoices,
 };
 
 // Transactions - GET BY ID
@@ -595,7 +565,6 @@ export {
   getGoodsReceiptById,
   getStockAdjustmentById,
   getSalesOrderById,
-  getInvoiceById,
 };
 
 // Transactions - EDIT BY ID
@@ -608,7 +577,6 @@ export {
   putGoodsReceiptById,
   putStockAdjustmentById,
   putSalesOrderById,
-  putInvoiceById,
 };
 
 // Transactions - DELETE BY ID
@@ -621,7 +589,6 @@ export {
   deleteGoodsReceiptById,
   deleteStockAdjustmentById,
   deleteSalesOrderById,
-  deleteInvoiceById,
 };
 
 // Transactions - UPDATE STATUS
@@ -636,12 +603,8 @@ export {
 // Transactions - GET REFERENCE DATA
 export {
   getSOAvailableItemsForDO,
-  getSOItemsForInvoice,
-  getDOItemsForInvoice,
   getSalesOrderByCust,
   getDeliveryOrderByCust,
-  getSOsForInvoice,
-  getDOsForInvoice,
   getPOItemsForGR,
   getPOsBySupplier,
   getSOsForAllocate,
@@ -659,11 +622,9 @@ export {
 export {
   getPurchasingReport,
   getFreightReport,
-  getInventoryReport,
   getStockBalance,
   getAvailableBatches,
   getInventoryLedgerReport,
-  getBlockStockReport,
   getStockAdjustmentReport,
 };
 
