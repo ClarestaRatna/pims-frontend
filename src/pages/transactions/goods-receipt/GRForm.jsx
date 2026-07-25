@@ -700,13 +700,7 @@ function GRForm({ mode = "add" }) {
               }
               dataItems={listItem}
               message="Pilih referensi Purchase Order terlebih dahulu"
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (i) =>
-                    i.product_id === item.product_id &&
-                    i.po_id === item.po_id &&
-                    i.unit_id === item.unit_id,
-                );
+              actionCell={(col, item, index) => {
                 const isLocked = item.is_referenced_by_iv === true;
                 if (col === "full_description")
                   return item.full_description || "-";

@@ -514,10 +514,7 @@ function DOForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Daftar belum ditambahkan."
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (i) => i.product_id === item.product_id,
-                );
+              actionCell={(col, item, index) => {
                 if (col === "product_id") {
                   return item.product_id;
                 }

@@ -395,10 +395,7 @@ function STForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Pilih referensi Delivery Order terlebih dahulu"
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (listItemId) => listItemId.product_id === item.product_id,
-                );
+              actionCell={(col, item, index) => {
                 if (col === "full_description") {
                   return item.full_description || "-";
                 }

@@ -450,7 +450,6 @@ function SOForm({ mode = "add" }) {
               <h6>Sales Order List</h6>
             </div>
             <TransactionDataTable
-              key={listItem.length}
               headers={[
                 "Category",
                 "No.",
@@ -471,10 +470,7 @@ function SOForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Daftar belum ditambahkan."
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (i) => i.product_id === item.product_id,
-                );
+              actionCell={(col, item, index) => {
                 const isEditing = editIndex === index;
                 const canEdit =
                   !item.outstanding_qty ||

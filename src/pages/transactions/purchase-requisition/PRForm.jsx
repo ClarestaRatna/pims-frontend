@@ -466,10 +466,7 @@ function PRForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Daftar belum ditambahkan."
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (i) => i.product_id === item.product_id,
-                );
+              actionCell={(col, item, index) => {
                 const isEditing = editIndex === index;
                 const canEdit =
                   !item.fulfilled_qty || parseFloat(item.fulfilled_qty) === 0;
@@ -548,7 +545,9 @@ function PRForm({ mode = "add" }) {
                 // kolom actions
                 if (col === "actions") {
                   if (!canEdit) {
-                    return <span className="bg-secondary-subtle p-1">Terkunci</span>;
+                    return (
+                      <span className="bg-secondary-subtle p-1">Terkunci</span>
+                    );
                   }
                   return (
                     <div className="d-flex justify-content-center gap-1">

@@ -649,11 +649,7 @@ function IVForm({ mode = "add" }) {
                 ]}
                 dataItems={listItem}
                 message="Pilih referensi Goods Receipt terlebih dahulu."
-                actionCell={(col, item) => {
-                  const index = listItem.findIndex(
-                    (i) => i.gr_detail_id === item.gr_detail_id,
-                  );
-
+                actionCell={(col, item, index) => {
                   if (col === "unit_id") {
                     return item.unit_name || item.unit_id || "-";
                   }

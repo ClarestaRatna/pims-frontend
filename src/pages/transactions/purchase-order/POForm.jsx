@@ -602,7 +602,7 @@ function POForm({ mode = "add" }) {
     // validasi purchase MOQ untuk pembelian kertas
     if (allItemHaveWeight) {
       const selectedSupplier = supplierData.find(
-        (supplier) => (supplier.supplier_id === supplierID),
+        (supplier) => supplier.supplier_id === supplierID,
       );
       const purchaseMOQ = parseFloat(selectedSupplier?.purchase_moq || 0);
       if (purchaseMOQ > 0 && totalWeight < purchaseMOQ) {
@@ -867,11 +867,7 @@ function POForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Daftar belum ditambahkan."
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (i) =>
-                    i.product_id === item.product_id && i.pr_id === item.pr_id,
-                );
+              actionCell={(col, item, index) => {
                 const isEditing = editIndex === index;
                 const isFromPR = !!item.pr_id;
                 const isLocked = parseFloat(item.received_qty) > 0;
