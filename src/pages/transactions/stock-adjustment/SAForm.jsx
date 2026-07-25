@@ -427,7 +427,10 @@ function SAForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Daftar belum ditambahkan."
-              actionCell={(col, item, index) => {
+              actionCell={(col, item) => {
+                const index = listItem.findIndex(
+                  (i) => i.product_id === item.product_id,
+                );
                 const isEditing = editIndex === index;
 
                 if (col === "full_description")
