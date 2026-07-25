@@ -1,6 +1,7 @@
 import React from "react";
 import AuthContext from "./AuthContext";
 import { login as loginAPI, BASE_URL, putAccessToken } from "../utils/api";
+
 function AuthProvider({ children }) {
   const [user, setUser] = React.useState(() => {
     const savedUser = localStorage.getItem("user");
@@ -38,13 +39,14 @@ function AuthProvider({ children }) {
     } catch (error) {
       console.error("Refresh token gagal:", error);
     }
+    // baik gagal maupun berhasil, berakhir logout paksa
     logout();
   }
 
   async function login(username, password) {
     const { error, data } = await loginAPI({ username, password });
     if (!error) {
-      // data diri yang dibawa oleh apk
+      // mapping role_id dari backend ke label role di frontend (disinkronkan manual).
       const roleMap = {
         1: "admin",
         2: "purchasing",

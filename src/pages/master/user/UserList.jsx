@@ -12,6 +12,7 @@ const roleLabel = {
   3: "Staf Inventory",
   4: "Staf Toko",
 };
+
 function UserList() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
@@ -64,4 +65,5 @@ function UserList() {
     />
   );
 }
+
 export default UserList;

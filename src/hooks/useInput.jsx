@@ -1,4 +1,5 @@
 import React from "react";
+
 function useInput(
   defaultValue = "",
   isNumberOnly = false, // untuk angka bulat (tanpa positif dan negatif)
@@ -17,4 +18,5 @@ function useInput(
 
   return [value, valueChangeHandler, setValue];
 }
+
 export default useInput;

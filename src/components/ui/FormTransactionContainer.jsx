@@ -25,4 +25,5 @@ function FormTransactionContainer({ mode, title, children }) {
     </div>
   );
 }
+
 export default FormTransactionContainer;

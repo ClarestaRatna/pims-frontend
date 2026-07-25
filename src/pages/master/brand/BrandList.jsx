@@ -62,4 +62,5 @@ function BrandList() {
     />
   );
 }
+
 export default BrandList;

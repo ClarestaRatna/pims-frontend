@@ -53,6 +53,7 @@ function SupplierList() {
   if (loading) {
     return <div className="p-5">Loading data...</div>;
   }
+
   return (
     <TablePageLayout
       title="Supplier Data"
@@ -85,4 +86,5 @@ function SupplierList() {
     />
   );
 }
+
 export default SupplierList;

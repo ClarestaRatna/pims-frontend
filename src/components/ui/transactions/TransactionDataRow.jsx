@@ -10,4 +10,5 @@ function TransactionDataRow({ columns = [], item, onCheckbox, actionCell }) {
     </tr>
   );
 }
+
 export default TransactionDataRow;

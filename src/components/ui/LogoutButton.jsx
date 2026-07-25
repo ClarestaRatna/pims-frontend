@@ -1,6 +1,7 @@
 import React from "react";
 import AuthContext from "../../contexts/AuthContext";
 import { FaSignOutAlt } from "react-icons/fa";
+
 function LogoutButton() {
   const { logout } = React.useContext(AuthContext);
   return (
@@ -14,4 +15,5 @@ function LogoutButton() {
     </div>
   );
 }
+
 export default LogoutButton;

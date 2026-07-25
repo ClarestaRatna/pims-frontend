@@ -376,6 +376,7 @@ function GRForm({ mode = "add" }) {
             received_weight: 0,
             po_id: POID,
             po_detail_id: item.po_detail_id,
+            po_date: item.po_date,
             po_remaining_qty: qty,
             weight_per_base_unit: weightPerBaseUnit,
             validUnits,
@@ -392,6 +393,7 @@ function GRForm({ mode = "add" }) {
             received_weight: qty * weightPerBaseUnit,
             po_id: POID,
             po_detail_id: item.po_detail_id,
+            po_date: item.po_date,
             po_remaining_qty: qty,
             weight_per_base_unit: weightPerBaseUnit,
           };
@@ -488,6 +490,21 @@ function GRForm({ mode = "add" }) {
           alertError(`Unit wajib diisi untuk produk ${item.product_id}!`);
           return;
         }
+      }
+    }
+    // validasi: gr_date tidak boleh lebih awal dari po_date manapun yang direferensikan
+    const poDatesReferenced = listItem
+      .filter((item) => item.po_id && item.po_date)
+      .map((item) => item.po_date);
+    if (poDatesReferenced.length > 0) {
+      const maxPODate = poDatesReferenced.reduce((max, poDate) =>
+        poDate > max ? poDate : max,
+      );
+      if (date < maxPODate) {
+        alertError(
+          `Tanggal GR tidak boleh lebih awal dari tanggal PO yang direferensikan (${maxPODate})`,
+        );
+        return;
       }
     }
     const payload = {
@@ -802,4 +819,5 @@ function GRForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default GRForm;

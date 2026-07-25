@@ -56,7 +56,7 @@ function SAForm({ mode = "add" }) {
   const [loading, setLoading] = React.useState(false);
   // State Edit dan Active Handling
   const [editIndex, setEditIndex] = React.useState(null);
-  const [productData, setProductData] = React.useState([]);
+  const [productData, setProductData] = React.useState([]); // seluruh data produk aktif secara lengkap
   // Opsi Dropdown
   const productParams = React.useMemo(() => ({ active_only: true }), []);
   const locationParams = React.useMemo(() => ({ active_only: true }), []);
@@ -511,4 +511,5 @@ function SAForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default SAForm;

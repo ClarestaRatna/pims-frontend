@@ -133,4 +133,5 @@ function SupplierMaterialInfoRecordInfo({
     </>
   );
 }
+
 export default SupplierMaterialInfoRecordInfo;

@@ -60,7 +60,7 @@ function SupplierForm({ mode = "add" }) {
     true,
     false,
   );
-  const [supplierData, setSupplierData] = React.useState({ status: "Active" });
+  const [supplierData, setSupplierData] = React.useState({ status: "Active" }); // menyimpan data lengkap pemasok, termasuk status. Ini berupa object. Ini adalah state utk status sebenarnya.
   const [loading, setLoading] = React.useState(false);
   const resetForm = useResetForm();
 
@@ -287,6 +287,7 @@ function SupplierForm({ mode = "add" }) {
   if (loading && !isAdd) {
     return <div className="p-5">Loading data...</div>;
   }
+
   return (
     <div className="container-fluid p-0">
       <FormHeader
@@ -483,4 +484,5 @@ function SupplierForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default SupplierForm;

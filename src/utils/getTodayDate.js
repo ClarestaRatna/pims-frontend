@@ -5,4 +5,5 @@ function getTodayDate() {
   const year = today.getFullYear();
   return `${year}-${month}-${day}`; // format tanggal untuk input type date
 }
+
 export default getTodayDate;

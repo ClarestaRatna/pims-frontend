@@ -1,4 +1,3 @@
-// import React from "react";
 import DataTable from "../../../components/ui/DataTable";
 import ActionButton from "../../../components/ui/ActionButton";
 import useSearchFilter from "../../../hooks/useSearchFilter";
@@ -23,8 +22,6 @@ function IVList() {
     "invoice_no",
     "posting_date",
     "supplier_name",
-    // "difference_value",
-    // "difference_status",
     "total_invoice",
     "total_freight",
   ];
@@ -33,8 +30,6 @@ function IVList() {
     "Invoice No.",
     "Date",
     "Supplier",
-    // "Difference Value",
-    // "Difference Status",
     "Total Invoice",
     "Total Freight",
     "Actions",
@@ -114,4 +109,5 @@ function IVList() {
     />
   );
 }
+
 export default IVList;

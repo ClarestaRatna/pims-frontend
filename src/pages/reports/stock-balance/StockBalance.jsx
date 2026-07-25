@@ -196,4 +196,5 @@ function StockBalance() {
     </div>
   );
 }
+
 export default StockBalance;

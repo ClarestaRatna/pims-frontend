@@ -1,4 +1,3 @@
-// import React from "react";
 import { FaEye, FaPenAlt, FaTimes, FaTrash } from "react-icons/fa";
 
 function ActionButton({
@@ -60,4 +59,5 @@ function ActionButton({
     </div>
   );
 }
+
 export default ActionButton;

@@ -32,4 +32,5 @@ const getValidUnitsForProduct = async (
     return baseUnit ? [baseUnit] : [];
   }
 };
+
 export default getValidUnitsForProduct;

@@ -4,14 +4,6 @@ import TransactionDataTable from "./TransaksiDataTable";
  * dataItems: semua daftar item barang di dalam data terpilih (dari API)
  * checkedItems: state object yang menyimpan item-item yang terpilih (diceklist)
  * onToggleCheck: handler untuk un/ceklist checkbox item
- * 
- * Asumsi:
- * dataItems: daftar menu restoran, kita tidak bisa ubah teks di menu, hanya menampilkan daftar lengkap menu. Maka dataItems berbentuk array yg simpan seluruh barang di suatu transaksi.
- * checkedItems: tanda centang di lembar menu. Saat pilih menu, kita centang di samping menu tsb. Maka checkedItems dibuat bentuk Object yang simpan key-value, dengan keynya adalah id. Dengan simpan ke object, komputer tidak perlu lakukan looping atau menyisir data dari atas ke bawah seperti dataItems
-    checkedItems = {
-    DPC-213": { product_id: "DPC-213", qty: 10, unit_id: "Rim" }
-    }
-
  */
 
 function ReferenceDataInfo({

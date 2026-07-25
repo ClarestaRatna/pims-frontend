@@ -98,8 +98,8 @@ function POForm({ mode = "add" }) {
   const [loading, setLoading] = React.useState(false);
   // State Edit dan Active Handling
   const [editIndex, setEditIndex] = React.useState(null);
-  const [productData, setProductData] = React.useState([]);
-  const [supplierData, setSupplierData] = React.useState([]);
+  const [productData, setProductData] = React.useState([]); // menyimpan seluruh data produk aktif secara lengkap
+  const [supplierData, setSupplierData] = React.useState([]); // menyimpan seluruh data pemasok aktif secara lengkap
   const [poStatus, setPOStatus] = React.useState("");
   const [filteredUnitOptions, setFilteredUnitOptions] = React.useState([]);
 
@@ -1103,4 +1103,5 @@ function POForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default POForm;

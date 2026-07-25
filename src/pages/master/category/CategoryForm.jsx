@@ -118,4 +118,5 @@ function CategoryForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default CategoryForm;

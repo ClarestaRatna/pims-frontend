@@ -69,7 +69,7 @@ function STForm({ mode = "add" }) {
   // State List Detail Data dan Loading
   const [listItem, setListItem] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
-  const [productData, setProductData] = React.useState([]);
+  const [productData, setProductData] = React.useState([]); // seluruh data produk aktif secara lengkap
   const [editIndex, setEditIndex] = React.useState(null);
   // Opsi Dropdown
   const locationParams = React.useMemo(() => ({ active_only: true }), []);
@@ -477,4 +477,5 @@ function STForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default STForm;

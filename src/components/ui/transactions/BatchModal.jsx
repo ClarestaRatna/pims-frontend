@@ -3,14 +3,19 @@ import AuthContext from "../../../contexts/AuthContext";
 import { getAvailableBatches } from "../../../utils/api";
 import { alertError } from "../../../utils/alert";
 
+/**
+ * Modal untuk memilih batch (GR di lokasi INT) untuk item Delivery Order
+ * Satu batch = satu baris GR (gr_detail_id), jumlah ball yang belum ditarik DO akan ditampilkan sebagai Remaining Ball
+ * 
+ */
 function BatchModal({
-  show,
+  show, // true saat user klik "Pilih Batch" di DO
   productId,
-  currentDoId,
+  currentDoId, // dikirim saat mode edit, agar qty di DO itu sendiri dianggap available (getAvailableBatches)
   onApply,
   onClose,
   productLabel,
-  readOnly,
+  readOnly, // sembunyikan kolom input & tombol pilih saat mode VIew
 }) {
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [batch, setBatch] = React.useState([]);
@@ -24,6 +29,7 @@ function BatchModal({
     const fetchBatches = async () => {
       try {
         setLoading(true);
+        // dapat daftar batch GR yang masih tersisa
         const result = await getAvailableBatches(
           productId,
           currentDoId,
@@ -51,7 +57,7 @@ function BatchModal({
   const applyHandler = (batch) => {
     const selectedBall = parseFloat(ball[batch.gr_detail_id]);
     if (!selectedBall || selectedBall <= 0) {
-      return alert("Jumlah ball wajib diisi!");
+      return alertError("Jumlah ball wajib diisi!");
     }
     if (selectedBall > parseFloat(batch.remaining_ball)) {
       return alertError(
@@ -159,4 +165,5 @@ function BatchModal({
     </div>
   );
 }
+
 export default BatchModal;

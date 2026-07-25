@@ -259,4 +259,5 @@ function PurchaseReportResult() {
     </div>
   );
 }
+
 export default PurchaseReportResult;

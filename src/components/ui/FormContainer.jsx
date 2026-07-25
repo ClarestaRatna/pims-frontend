@@ -10,4 +10,5 @@ function FormContainer({ title, children }) {
     </div>
   );
 }
+
 export default FormContainer;

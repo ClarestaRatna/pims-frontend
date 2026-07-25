@@ -15,10 +15,11 @@ function useDeleteData(deleteAPI, refreshData, onRefresh) {
       }).then(async (result) => {
         if (result.isConfirmed) {
           try {
+            // hapus di server; auto-refresh access token kalau 401 (unauthorized)
             await deleteAPI(id, onRefresh);
-            // untuk hapus dari state lokal di transaksi tersebut juga
             if (refreshData) {
-              await refreshData(id);
+              // fetch ulang seluruh list dari server
+              await refreshData();
             }
             Swal.fire({
               title: "Berhasil!",
@@ -37,4 +38,5 @@ function useDeleteData(deleteAPI, refreshData, onRefresh) {
   );
   return deleteHandler;
 }
+
 export default useDeleteData;

@@ -1,4 +1,3 @@
-// import React from "react";
 import logoPIMS from "../assets/PIMS-transparent.png";
 function DashboardPage() {
   return (
@@ -10,4 +9,5 @@ function DashboardPage() {
     </div>
   );
 }
+
 export default DashboardPage;

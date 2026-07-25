@@ -21,4 +21,5 @@ function ReferenceBar({ label, className = "", toggleModalId }) {
     </div>
   );
 }
+
 export default ReferenceBar;

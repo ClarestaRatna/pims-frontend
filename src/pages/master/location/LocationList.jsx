@@ -78,4 +78,5 @@ function LocationList() {
     />
   );
 }
+
 export default LocationList;

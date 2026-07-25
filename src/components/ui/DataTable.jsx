@@ -1,5 +1,4 @@
-// UI untuk tabel di list transaksi
-// import React from "react";
+// Tabel di list transaksi
 import DataRow from "./DataRow";
 function DataTable({ headers, data, columns, onAction }) {
   return (
@@ -26,4 +25,5 @@ function DataTable({ headers, data, columns, onAction }) {
     </table>
   );
 }
+
 export default DataTable;

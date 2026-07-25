@@ -55,4 +55,5 @@ function InputGroup({
     </div>
   );
 }
+
 export default InputGroup;

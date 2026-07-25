@@ -29,7 +29,7 @@ function LocationForm({ mode = "add" }) {
   const [address, addressChangeHandler, setAddress] = useInput("");
   const [contactPerson, contactChangeHandler, setContactPerson] = useInput("");
   const [phone, phoneChangeHandler, setPhone] = useInput("", true);
-  const [locationData, setLocationData] = React.useState({ status: "Active" });
+  const [locationData, setLocationData] = React.useState({ status: "Active" }); // menyimpan data lengkap lokasi, termasuk status. Ini berupa object. Ini adalah state utk status sebenarnya.
   const [loading, setLoading] = React.useState(false);
   const resetForm = useResetForm();
 
@@ -112,6 +112,7 @@ function LocationForm({ mode = "add" }) {
   if (loading && !isAdd) {
     return <div className="p-5">Loading data...</div>;
   }
+
   return (
     <div className="container-fluid p-0">
       <FormHeader
@@ -182,4 +183,5 @@ function LocationForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default LocationForm;

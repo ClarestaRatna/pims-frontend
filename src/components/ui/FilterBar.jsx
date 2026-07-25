@@ -1,5 +1,6 @@
 import React from "react";
 import { FaSearch } from "react-icons/fa";
+
 function FilterBar({
   defaultKeyword,
   search,
@@ -16,8 +17,10 @@ function FilterBar({
   const submitHandler = (event) => {
     event.preventDefault();
   };
-  // supaya kotak input otomatis bersih kembali saat user back browser (UI sinkron dengan URL)
-  // useEffect berguna saat navigasi (back/link); bukan saat mengetik, saat back, hanya URL yang berubah, useEffect yang update setKeyword
+  /**
+   * supaya kotak input otomatis bersih kembali saat user back browser (UI sinkron dengan URL)
+   * useEffect berguna saat navigasi (back/link); bukan saat mengetik, saat back, hanya URL yang berubah, useEffect yang update setKeyword
+   */
   React.useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setKeyword(defaultKeyword || "");
@@ -42,4 +45,5 @@ function FilterBar({
     </form>
   );
 }
+
 export default FilterBar;

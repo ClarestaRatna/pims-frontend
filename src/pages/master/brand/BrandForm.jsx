@@ -112,4 +112,5 @@ function BrandForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default BrandForm;

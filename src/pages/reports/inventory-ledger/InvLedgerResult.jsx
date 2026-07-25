@@ -180,4 +180,5 @@ function InventoryLedgerResult() {
     </div>
   );
 }
+
 export default InventoryLedgerResult;

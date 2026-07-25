@@ -3,6 +3,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import logoPIMS from "../assets/PIMS.png";
 import AuthContext from "../contexts/AuthContext";
+
 function LoginPage() {
   const [showPassword, setShowPassword] = React.useState(false);
   const [username, setUsername] = React.useState("");

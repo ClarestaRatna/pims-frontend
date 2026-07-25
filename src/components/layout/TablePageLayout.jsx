@@ -1,4 +1,5 @@
 import { FaPlusSquare } from "react-icons/fa";
+
 function TablePageLayout({ title, filterBar, table, onAdd }) {
   return (
     <div className="table-section">
@@ -15,4 +16,5 @@ function TablePageLayout({ title, filterBar, table, onAdd }) {
     </div>
   );
 }
+
 export default TablePageLayout;

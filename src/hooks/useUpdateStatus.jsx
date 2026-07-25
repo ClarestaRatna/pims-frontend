@@ -1,6 +1,7 @@
 import React from "react";
 import Swal from "sweetalert2";
 
+// Untuk halaman Form
 // item: satu buah object (baris data yang anda klik di tabel) <- berarti lagi akses data yang sedang ada, item[info_record_id] = "MF-001"
 // item[prevId] = target kita. ID dari baris yang kita klik
 // prevData: berupa satu buah object tunggal, karena state di dalam component biasanya berupa object tunggal
@@ -55,4 +56,3 @@ function useUpdateStatus(
   return statusChangeHandler;
 }
 export default useUpdateStatus;
-// pakai useCallback karena ada mengembalikan fungsi yang di-pass ke FormFooter

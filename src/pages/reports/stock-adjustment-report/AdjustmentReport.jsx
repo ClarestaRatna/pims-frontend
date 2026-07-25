@@ -141,4 +141,5 @@ function StockAdjustmentReport() {
     </div>
   );
 }
+
 export default StockAdjustmentReport;

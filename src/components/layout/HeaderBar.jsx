@@ -4,6 +4,7 @@ import { FaUser, FaCaretDown, FaCaretRight } from "react-icons/fa";
 import ThemeContext from "../../contexts/ThemeContext";
 import LogoutButton from "../ui/LogoutButton";
 import AuthContext from "../../contexts/AuthContext";
+
 function HeaderBar() {
   const [openMenu, toggleOpenMenu] = useToggleMenu();
   const { theme } = React.useContext(ThemeContext);
@@ -34,4 +35,5 @@ function HeaderBar() {
     </header>
   );
 }
+
 export default HeaderBar;

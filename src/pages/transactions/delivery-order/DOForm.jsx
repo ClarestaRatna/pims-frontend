@@ -68,8 +68,7 @@ function DOForm({ mode = "add" }) {
   // State List & UI
   const [listItem, setListItem] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
-  const [productData, setProductData] = React.useState([]);
-  // State unit konversi
+  const [productData, setProductData] = React.useState([]); // menyimpan seluruh data produk aktif secara lengkap
   // State SO Reference
   const [SOID, SOChangeHandler, setSOID] = useInput("");
   const [SOItems, setSOItems] = React.useState([]);
@@ -596,4 +595,5 @@ function DOForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default DOForm;

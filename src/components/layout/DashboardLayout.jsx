@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import SideBar from "./SideBar";
 import HeaderBar from "./HeaderBar";
 import ThemeContext from "../../contexts/ThemeContext";
+
 function DashboardLayout() {
   const location = useLocation();
   const sidebarHide =
@@ -24,4 +25,5 @@ function DashboardLayout() {
     </div>
   );
 }
+
 export default DashboardLayout;

@@ -57,4 +57,5 @@ function TransactionDataTable({
     </div>
   );
 }
+
 export default TransactionDataTable;

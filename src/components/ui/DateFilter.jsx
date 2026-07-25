@@ -8,4 +8,5 @@ function DateFilter({ value, onChange, className = "" }) {
     />
   );
 }
+
 export default DateFilter;

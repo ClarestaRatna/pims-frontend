@@ -117,4 +117,5 @@ function MaterialInfoRecordTable({
     </div>
   );
 }
+
 export default MaterialInfoRecordTable;

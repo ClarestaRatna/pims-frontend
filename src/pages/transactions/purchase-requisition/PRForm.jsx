@@ -49,7 +49,7 @@ function PRForm({ mode = "add" }) {
   // State Edit dan Active Handling
   const [editIndex, setEditIndex] = React.useState(null);
   // State Ambil Nama Kategori di Product List
-  const [productData, setProductData] = React.useState([]);
+  const [productData, setProductData] = React.useState([]); // seluruh data produk aktif secara lengkap
   // dropdown unit menampilkan unit konversi dari produk tersebut
   const [filteredUnitOptions, setFilteredUnitOptions] = React.useState([]);
 
@@ -116,7 +116,7 @@ function PRForm({ mode = "add" }) {
     };
   }, [productID, productData, refreshAccessToken, unitOptions]);
 
-  // Fetch product data untuk auto-fill categoryss
+  // Fetch product data untuk auto-fill category
   React.useEffect(() => {
     async function fetchProductData() {
       try {
@@ -594,4 +594,5 @@ function PRForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default PRForm;

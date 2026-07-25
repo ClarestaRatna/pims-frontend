@@ -306,6 +306,7 @@ function ProductForm({ mode = "add" }) {
   if (loading && !isAdd) {
     return <p className="p-5">Loading data...</p>;
   }
+
   return (
     <div className="container-fluid p-0" id="productForm">
       <FormHeader
@@ -532,4 +533,5 @@ function ProductForm({ mode = "add" }) {
     </div>
   );
 }
+
 export default ProductForm;
