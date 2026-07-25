@@ -364,8 +364,6 @@ const updateSupplierStatus = (id, status, onRefresh) =>
 
 const updateCustomerStatus = (id, status, onRefresh) =>
   patchAPIStatus("/customers", id, status, onRefresh);
-const updatePurchaseOrderStatus = (id, status, onRefresh) =>
-  patchAPIStatus("/purchase-order", id, status, onRefresh);
 const updateInvoiceVerificationStatus = (id, status, onRefresh) =>
   patchAPIStatus("/invoice-verification", id, status, onRefresh);
 const updatePurchaseRequisitionStatus = (id, status, onRefresh) =>
@@ -373,12 +371,7 @@ const updatePurchaseRequisitionStatus = (id, status, onRefresh) =>
 const updateSalesOrderStatus = (id, status, onRefresh) =>
   patchAPIStatus("/sales-orders", id, status, onRefresh);
 const cancelPurchaseOrderById = (id, onRefresh) =>
-  patchAPIStatus(
-    "/purchase-orders",
-    encodeURIComponent(id),
-    "Canceled",
-    onRefresh,
-  );
+  patchAPIStatus("/purchase-orders", id, "Canceled", onRefresh);
 
 const patchAPI = async (endpoint, payload, onRefresh) => {
   const response = await authorizedFetch(
@@ -593,7 +586,6 @@ export {
 
 // Transactions - UPDATE STATUS
 export {
-  updatePurchaseOrderStatus,
   updateInvoiceVerificationStatus,
   updatePurchaseRequisitionStatus,
   updateSalesOrderStatus,
