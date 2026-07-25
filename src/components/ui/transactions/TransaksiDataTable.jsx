@@ -44,7 +44,8 @@ function TransactionDataTable({
           ) : (
             dataItems.map((item, index) => (
               <TransactionDataRow
-                key={item.product_id || index}
+                key={index}
+                index={index}
                 columns={columns}
                 item={item}
                 onCheckbox={onCheckbox}
