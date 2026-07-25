@@ -275,6 +275,7 @@ function GRForm({ mode = "add" }) {
             unit_id: item.unit_id,
             received_weight: parseFloat(item.received_weight),
             po_id: item.po_id || null,
+            po_detail_id: item.po_detail_id || null,
             po_remaining_qty: item.po_id
               ? parseFloat(item.po_remaining_qty)
               : parseFloat(item.qty),
