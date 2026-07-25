@@ -19,7 +19,7 @@ function useDeleteData(deleteAPI, refreshData, onRefresh) {
             await deleteAPI(id, onRefresh);
             if (refreshData) {
               // fetch ulang seluruh list dari server
-              await refreshData();
+              await refreshData(id);
             }
             Swal.fire({
               title: "Berhasil!",
