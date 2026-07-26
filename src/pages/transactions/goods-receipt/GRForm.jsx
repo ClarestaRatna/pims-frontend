@@ -330,14 +330,7 @@ function GRForm({ mode = "add" }) {
       return;
     }
     const newItemsRaw = selectedItems.filter((item) =>
-      listItem.every(
-        (old) =>
-          !(
-            old.product_id === item.product_id &&
-            old.po_id === POID &&
-            old.unit_id === item.unit_id
-          ),
-      ),
+      listItem.every((old) => old.po_detail_id !== item.po_detail_id),
     );
     const newItems = await Promise.all(
       newItemsRaw.map(async (item) => {

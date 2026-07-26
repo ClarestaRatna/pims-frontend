@@ -244,7 +244,9 @@ function DOForm({ mode = "add" }) {
       return alertError("Wajib pilih minimal satu item!");
     }
     const newReferenceSOItems = selectedItems.filter((item) =>
-      listItem.every((old) => old.product_id !== item.product_id),
+      listItem.every(
+        (old) => !(old.product_id === item.product_id && old.so_id === SOID),
+      ),
     );
     if (newReferenceSOItems.length === 0) {
       return alertError("Item sudah ada di daftar!");
@@ -267,10 +269,6 @@ function DOForm({ mode = "add" }) {
   const openBatchModalForNew = () => {
     if (!productID) {
       return alertError("Pilih produk terlebih dahulu!");
-    }
-    const isDuplicate = listItem.some((item) => item.product_id === productID);
-    if (isDuplicate) {
-      return alertError("Produk sudah ada di daftar!");
     }
     setBatchTargetIndex(null);
     setBatchProductId(productID);
@@ -514,10 +512,7 @@ function DOForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Daftar belum ditambahkan."
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (i) => i.product_id === item.product_id,
-                );
+              actionCell={(col, item, index) => {
                 if (col === "product_id") {
                   return item.product_id;
                 }
