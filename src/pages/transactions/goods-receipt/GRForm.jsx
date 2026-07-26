@@ -745,6 +745,9 @@ function GRForm({ mode = "add" }) {
                       }
                       isTable
                     />
+                  ) : isINT ? (
+                    parseFloat(item.ball_qty) * parseFloat(item.qty_per_ball) ||
+                    "-"
                   ) : (
                     parseFloat(item.qty) || "-"
                   );
