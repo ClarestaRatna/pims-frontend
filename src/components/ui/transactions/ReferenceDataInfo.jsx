@@ -23,6 +23,7 @@ function ReferenceDataInfo({
     item.po_detail_id ||
     item.pr_detail_id ||
     item.gr_detail_id ||
+    item.do_detail_id ||
     item.product_id;
   const checklistHandler = (item) => {
     const key = getItemKey(item);

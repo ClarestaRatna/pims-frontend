@@ -157,6 +157,7 @@ function STForm({ mode = "add" }) {
         const mappedDetails = (st.details || []).map((item) => ({
           category_id: item.category_name,
           product_id: item.product_id,
+          do_detail_id: item.do_detail_id,
           full_description: item.product_name,
           qty: parseFloat(item.qty),
           unit_id: item.unit_id,
@@ -174,13 +175,16 @@ function STForm({ mode = "add" }) {
   }, [id, isEdit, isView, productData]);
 
   // Handlers
-  const toggleCheckDOHandler = (product_id) => {
-    setCheckedDOItems((prev) => ({ ...prev, [product_id]: !prev[product_id] }));
+  const toggleCheckDOHandler = (do_detail_id) => {
+    setCheckedDOItems((prev) => ({
+      ...prev,
+      [do_detail_id]: !prev[do_detail_id],
+    }));
   };
 
   const applyDOHandler = () => {
     const selectedItems = DOItems.filter(
-      (item) => checkedDOItems[item.product_id] === true,
+      (item) => checkedDOItems[item.do_detail_id] === true,
     );
     if (selectedItems.length === 0) {
       alertError("Wajib pilih minimal satu item!");
@@ -198,17 +202,18 @@ function STForm({ mode = "add" }) {
       return {
         category_id: item.category_name,
         product_id: item.product_id,
+        do_detail_id: item.do_detail_id,
         full_description: item.full_description,
         qty: baseQty,
         unit_id: sel?.unit_id || item.unit_id, // base unit dari product
         do_total_qty: baseQty, // untuk validasi max qty
       };
     });
-    // Filter duplikat
+    // Filter duplikat berdasarkan do_detail_id
     setListItem((prev) => {
-      const existingIds = prev.map((i) => i.product_id);
+      const existingIds = prev.map((i) => i.do_detail_id);
       const filtered = newItems.filter(
-        (i) => !existingIds.includes(i.product_id),
+        (i) => !existingIds.includes(i.do_detail_id),
       );
       return [...prev, ...filtered];
     });
@@ -263,6 +268,7 @@ function STForm({ mode = "add" }) {
       description: description || null,
       details: listItem.map((item) => ({
         product_id: item.product_id,
+        do_detail_id: item.do_detail_id,
         qty: parseFloat(item.qty),
         unit_id: item.unit_id,
       })),
@@ -395,10 +401,7 @@ function STForm({ mode = "add" }) {
               ]}
               dataItems={listItem}
               message="Pilih referensi Delivery Order terlebih dahulu"
-              actionCell={(col, item) => {
-                const index = listItem.findIndex(
-                  (listItemId) => listItemId.product_id === item.product_id,
-                );
+              actionCell={(col, item, index) => {
                 if (col === "full_description") {
                   return item.full_description || "-";
                 }
