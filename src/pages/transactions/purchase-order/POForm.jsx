@@ -259,6 +259,7 @@ function POForm({ mode = "add" }) {
         const result = await getPRAvailableItemsForPO(PRID, refreshAccessToken);
         const items = (result.data.items || []).map((item) => ({
           ...item,
+          // remaining qty didapat dari qty_requested - fulfilled_qty/volume di BE
           remaining_qty: Math.round(parseFloat(item.remaining_qty) * 100) / 100,
         }));
         setPRItems(items);
@@ -337,6 +338,7 @@ function POForm({ mode = "add" }) {
     setCheckedPRItems((prev) => ({ ...prev, [productId]: !prev[productId] }));
   };
   const applyPRHandler = async () => {
+    // hanya apply line item yang memang tercentang
     const selectedItems = PRItems.filter(
       (item) => checkedPRItems[item.product_id] === true,
     );
@@ -344,6 +346,7 @@ function POForm({ mode = "add" }) {
       alertError("Wajib pilih minimal satu item!");
       return;
     }
+    // cek duplikat, kalau produk dengan pr id sudah ada di tabel, dan user coba centang lagi, maka produk tidak menambah
     const filteredSelectedItems = selectedItems.filter((item) =>
       listItem.every(
         (old) => !(old.product_id === item.product_id && old.pr_id === PRID),
@@ -472,6 +475,7 @@ function POForm({ mode = "add" }) {
         currentItem.pr_remaining_qty &&
         num > parseFloat(currentItem.pr_remaining_qty)
       ) {
+        // qty PO yang dipesan utk PR tersebut tidak boleh melebihi sisa qty PR yang belum dipenuhi
         alertError(
           `Qty tidak boleh melebihi ${parseFloat(currentItem.pr_remaining_qty)}!`,
         );
@@ -602,7 +606,7 @@ function POForm({ mode = "add" }) {
     // validasi purchase MOQ untuk pembelian kertas
     if (allItemHaveWeight) {
       const selectedSupplier = supplierData.find(
-        (supplier) => (supplier.supplier_id === supplierID),
+        (supplier) => supplier.supplier_id === supplierID,
       );
       const purchaseMOQ = parseFloat(selectedSupplier?.purchase_moq || 0);
       if (purchaseMOQ > 0 && totalWeight < purchaseMOQ) {
