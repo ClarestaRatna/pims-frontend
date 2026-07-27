@@ -37,12 +37,14 @@ function IVList() {
   const [IVNo, changeIVNumber] = useSearchFilter("iv_number");
   const [date, changeDate] = useSearchFilter("iv_date");
   const [supplier, changeSupplier] = useSearchFilter("iv_supplier");
+  // object yang berisi nilai-nilai pencarian yang diketik
   const filters = {
     iv_id: IVNo,
     posting_date: date,
     supplier_name: supplier,
   };
 
+  // hasil setelah disaring
   const filteredData = dataFilter(data, filters).map((item) => ({
     ...item,
     total_invoice: new Intl.NumberFormat("id-ID", {
