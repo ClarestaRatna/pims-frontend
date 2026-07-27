@@ -233,10 +233,13 @@ function GRForm({ mode = "add" }) {
 
         const rawDetails = gr.details || [];
         const validUnitsForINT = {};
+        // untuk mengambil daftar unit konversi valid untuk GR mode INT
         if (isINTLocation) {
+          // buang duplikat product
           const uniqueProductIds = [
             ...new Set(rawDetails.map((item) => item.product_id)),
           ];
+          // fetch konversi untuk tiap produk secara paralel (Promise.all)
           await Promise.all(
             uniqueProductIds.map(async (pid) => {
               try {
@@ -266,6 +269,7 @@ function GRForm({ mode = "add" }) {
             (p) => p.product_id === item.product_id,
           );
           return {
+            // nama dari FE (yg disimpan ke listItem) : dari field JSON di json_build_object 
             category_id: item.category_name,
             product_id: item.product_id,
             full_description: item.product_name,
