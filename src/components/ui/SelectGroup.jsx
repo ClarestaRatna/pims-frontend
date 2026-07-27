@@ -25,7 +25,11 @@ function SelectGroup({
       >
         <option value="">Select</option>
         {options.map((opt, index) => (
-          <option key={index} value={typeof opt === "object" ? opt.value : opt}>
+          <option
+            key={index}
+            value={typeof opt === "object" ? opt.value : opt}
+            disabled={typeof opt === "object" ? opt.disabled : false}
+          >
             {typeof opt === "object" ? opt.label : opt}
           </option>
         ))}
