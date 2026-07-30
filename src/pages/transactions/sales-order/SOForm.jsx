@@ -288,10 +288,12 @@ function SOForm({ mode = "add" }) {
     if (listItem.length === 0) {
       return await alertError("Daftar item tidak boleh kosong!");
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       cust_id: custID,
       so_date: date,
       description: description || null,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         product_id: item.product_id,
         order_qty: parseFloat(item.order_qty),

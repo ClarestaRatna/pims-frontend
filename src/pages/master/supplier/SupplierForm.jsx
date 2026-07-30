@@ -30,7 +30,7 @@ function SupplierForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   const [supplierID, , setSupplierID] = useInput("");
   const [name, nameChangeHandler, setName] = useInput("");
@@ -95,6 +95,7 @@ function SupplierForm({ mode = "add" }) {
       return alertError("Supplier Product wajib diisi!");
     }
     if (!record.isNew) {
+      const username = user?.username || user?.name || "";
       try {
         setSavingRecord(true);
         await putMIFById(
@@ -102,6 +103,7 @@ function SupplierForm({ mode = "add" }) {
           {
             supplier_product_code: record.supplier_product_code,
             supplier_product_name: record.supplier_product_name,
+            changed_by: username,
           },
           refreshAccessToken,
         );
@@ -187,6 +189,7 @@ function SupplierForm({ mode = "add" }) {
       return;
     }
     try {
+      const username = user?.username || user?.name || "";
       if (isAdd) {
         const postPayload = {
           supplier_name: name,
@@ -203,6 +206,7 @@ function SupplierForm({ mode = "add" }) {
           purchase_moq: purchaseMOQ ? parseFloat(purchaseMOQ) : null,
           lead_time_days: leadTimeDays ? parseInt(leadTimeDays) : null,
           status: true,
+          created_by: username,
         };
         const result = await postSupplier(postPayload, refreshAccessToken);
         setSupplierID(result.data.supplier_id);
@@ -215,6 +219,7 @@ function SupplierForm({ mode = "add" }) {
               supplier_product_code: record.supplier_product_code,
               supplier_product_name: record.supplier_product_name,
               status: true,
+              created_by: username,
             },
             refreshAccessToken,
           );
@@ -234,6 +239,7 @@ function SupplierForm({ mode = "add" }) {
           country: country || null,
           purchase_moq: purchaseMOQ ? parseFloat(purchaseMOQ) : null,
           lead_time_days: leadTimeDays ? parseInt(leadTimeDays) : null,
+          changed_by: username,
         };
         await putSupplierById(id, putPayload, refreshAccessToken);
         // perbaiki mif setelah berhasil disimpan
@@ -247,6 +253,7 @@ function SupplierForm({ mode = "add" }) {
               supplier_product_code: record.supplier_product_code,
               supplier_product_name: record.supplier_product_name,
               status: true,
+              created_by: username,
             },
             refreshAccessToken,
           );

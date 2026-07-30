@@ -1,3 +1,4 @@
+import React from "react";
 import DataTable from "../../../components/ui/DataTable";
 import ActionButton from "../../../components/ui/ActionButton";
 import useSearchFilter from "../../../hooks/useSearchFilter";
@@ -13,10 +14,11 @@ import {
   getStockAdjustment,
 } from "../../../utils/api";
 import useDeleteData from "../../../hooks/useDeleteData";
+import AuthContext from "../../../contexts/AuthContext";
 
 function SAList() {
   const navigate = useNavigate();
-
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const [data, loading, fetchData] = useFetchData(getStockAdjustment);
   const columns = ["adj_id", "adj_date", "location_name", "reason"];
   const headers = ["No.", "Date", "Location", "Reason", "Actions"];
@@ -30,7 +32,12 @@ function SAList() {
     location_name: location,
   };
   const filteredData = dataFilter(data, filters);
-  const deleteHandler = useDeleteData(deleteStockAdjustmentById, fetchData);
+  const deleteHandler = useDeleteData(
+    deleteStockAdjustmentById,
+    fetchData,
+    refreshAccessToken,
+    user?.username || user?.name || "",
+  );
   if (loading) {
     return <div className="p-5">Loading data...</div>;
   }

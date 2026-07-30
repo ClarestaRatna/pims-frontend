@@ -354,10 +354,12 @@ function DOForm({ mode = "add" }) {
         return alertError(`Batch wajib dipilih terlebih dahulu!`);
       }
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       do_date: date,
       location_id: location,
       description: description || null,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         so_id: item.so_id || null,
         product_id: item.product_id,

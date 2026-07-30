@@ -52,7 +52,7 @@ function STForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const resetForm = useResetForm();
 
   // State Header
@@ -260,12 +260,14 @@ function STForm({ mode = "add" }) {
       alertError("Daftar item tidak boleh kosong!");
       return;
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       ...(isAdd && { do_id: appliedDOID }),
       transfer_date: date,
       from_loc_id: fromLocID,
       to_loc_id: toLocID,
       description: description || null,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         product_id: item.product_id,
         do_detail_id: item.do_detail_id,

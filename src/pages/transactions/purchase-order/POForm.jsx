@@ -615,6 +615,7 @@ function POForm({ mode = "add" }) {
         );
       }
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       po_date: date,
       supplier_id: supplierID,
@@ -626,6 +627,7 @@ function POForm({ mode = "add" }) {
       total,
       discount: parseFloat(discount) || 0,
       grand_total: grandTotal,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         pr_id: item.pr_id || null,
         product_id: item.product_id,

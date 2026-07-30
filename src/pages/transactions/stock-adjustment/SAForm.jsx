@@ -249,11 +249,13 @@ function SAForm({ mode = "add" }) {
         return alertError("Qty wajib diisi!");
       }
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       adj_date: date,
       location_id: locationID,
       reason: reason || null,
       created_by: createdBy,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         product_id: item.product_id,
         current_stock: parseFloat(item.current_stock),

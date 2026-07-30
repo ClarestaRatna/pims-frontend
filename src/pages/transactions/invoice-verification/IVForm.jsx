@@ -35,7 +35,7 @@ function IVForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   // State Header
   const [IVID, , setIVID] = useInput("");
@@ -399,6 +399,7 @@ function IVForm({ mode = "add" }) {
     ) {
       return alertError("Invoice price wajib diisi!");
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       invoice_no: invoiceNo,
       posting_date: date,
@@ -416,6 +417,7 @@ function IVForm({ mode = "add" }) {
         isGRMode && addedFreightInfo
           ? `${addedFreightInfo.freight_id} - ${addedFreightInfo.description}`
           : null,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         gr_detail_id: item.gr_detail_id,
         gr_id: item.gr_id,

@@ -16,7 +16,7 @@ function BrandForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   const [brandID, , setBrandID] = useInput("");
   const [name, nameChangeHandler, setName] = useInput("");
@@ -49,8 +49,10 @@ function BrandForm({ mode = "add" }) {
     if (!form.checkValidity()) {
       return;
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       brand_name: name,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
     };
     try {
       if (isAdd) {

@@ -1,3 +1,4 @@
+import React from "react";
 import DataTable from "../../../components/ui/DataTable";
 import ActionButton from "../../../components/ui/ActionButton";
 import useSearchFilter from "../../../hooks/useSearchFilter";
@@ -13,9 +14,11 @@ import {
   getInvoiceVerification,
 } from "../../../utils/api";
 import useDeleteData from "../../../hooks/useDeleteData";
+import AuthContext from "../../../contexts/AuthContext";
 
 function IVList() {
   const navigate = useNavigate();
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const [data, loading, fetchData] = useFetchData(getInvoiceVerification);
   const columns = [
     "iv_id",
@@ -59,7 +62,12 @@ function IVList() {
     }).format(item.total_freight ?? 0),
   }));
 
-  const deleteHandler = useDeleteData(deleteInvoiceVerificationById, fetchData);
+  const deleteHandler = useDeleteData(
+    deleteInvoiceVerificationById,
+    fetchData,
+    refreshAccessToken,
+    user?.username || user?.name || "",
+  );
   if (loading) {
     return <div className="p-5">Loading data...</div>;
   }

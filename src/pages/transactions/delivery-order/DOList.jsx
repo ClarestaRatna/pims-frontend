@@ -14,7 +14,7 @@ import { deleteDeliveryOrderById, getDeliveryOrder } from "../../../utils/api";
 import useDeleteData from "../../../hooks/useDeleteData";
 
 function DOList() {
-  const { user } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const userRole = user !== null ? user.role : "";
   const navigate = useNavigate();
   const [data, loading, fetchData] = useFetchData(getDeliveryOrder);
@@ -29,7 +29,12 @@ function DOList() {
     location_name: location,
   };
   const filteredData = dataFilter(data, filters);
-  const deleteHandler = useDeleteData(deleteDeliveryOrderById, fetchData);
+  const deleteHandler = useDeleteData(
+    deleteDeliveryOrderById,
+    fetchData,
+    refreshAccessToken,
+    user?.username || user?.name || "",
+  );
   if (loading) {
     return <div className="p-5">Loading data...</div>;
   }
@@ -66,10 +71,14 @@ function DOList() {
               showEdit={userRole !== "toko"}
               showDelete={userRole !== "toko"}
               onView={() =>
-                navigate(`/transactions/delivery-order/view/${encodeURIComponent(item.do_id)}`)
+                navigate(
+                  `/transactions/delivery-order/view/${encodeURIComponent(item.do_id)}`,
+                )
               }
               onEdit={() =>
-                navigate(`/transactions/delivery-order/edit/${encodeURIComponent(item.do_id)}`)
+                navigate(
+                  `/transactions/delivery-order/edit/${encodeURIComponent(item.do_id)}`,
+                )
               }
               onDelete={() => deleteHandler(item.do_id, "/delivery-order")}
             />

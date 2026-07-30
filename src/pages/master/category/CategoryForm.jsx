@@ -20,7 +20,7 @@ function CategoryForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   const [categoryID, , setCategoryID] = useInput("");
   const [name, nameChangeHandler, setName] = useInput("");
@@ -53,8 +53,10 @@ function CategoryForm({ mode = "add" }) {
     if (!form.checkValidity()) {
       return;
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       category_name: name,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
     };
     try {
       if (isAdd) {

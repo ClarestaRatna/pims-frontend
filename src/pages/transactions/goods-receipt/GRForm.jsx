@@ -505,12 +505,14 @@ function GRForm({ mode = "add" }) {
         return;
       }
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       gr_date: date,
       supplier_id: supplierID,
       location_id: locationID,
       total_weight: totalWeight,
       description: description || null,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         po_id: item.po_id || null,
         po_detail_id: item.po_detail_id || null,

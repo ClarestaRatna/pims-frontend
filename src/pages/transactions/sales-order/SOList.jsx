@@ -53,6 +53,7 @@ function SOList() {
     (deletedId) =>
       setData((prev) => prev.filter((item) => item.so_id !== deletedId)),
     refreshAccessToken,
+    user?.username || user?.name || "",
   );
 
   if (loading) return <div className="p-5">Loading data...</div>;

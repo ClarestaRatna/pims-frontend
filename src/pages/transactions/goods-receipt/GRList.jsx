@@ -15,7 +15,7 @@ import useDeleteData from "../../../hooks/useDeleteData";
 
 function GRList() {
   const navigate = useNavigate();
-  const { user } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const userRole = user !== null ? user.role : "";
   const [data, loading, fetchData] = useFetchData(getGoodsReceipt);
   const columns = [
@@ -44,7 +44,12 @@ function GRList() {
     location_name: location,
   };
   const filteredData = dataFilter(data, filters);
-  const deleteHandler = useDeleteData(deleteGoodsReceiptById, fetchData);
+  const deleteHandler = useDeleteData(
+    deleteGoodsReceiptById,
+    fetchData,
+    refreshAccessToken,
+    user?.username || user?.name || "",
+  );
 
   if (loading) {
     return <div className="p-5">Loading data...</div>;

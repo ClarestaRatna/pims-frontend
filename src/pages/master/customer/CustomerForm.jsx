@@ -23,7 +23,7 @@ function CustomerForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   const [custID, , setCustID] = useInput("");
   const [name, nameChangeHandler, setName] = useInput("");
@@ -78,6 +78,7 @@ function CustomerForm({ mode = "add" }) {
       return;
     }
     try {
+      const username = user?.username || user?.name || "";
       if (isAdd) {
         const postPayload = {
           cust_name: name.trim(),
@@ -85,6 +86,7 @@ function CustomerForm({ mode = "add" }) {
           email: email || null,
           address: address ? address.trim() : null,
           status: true,
+          created_by: username,
         };
         const result = await postCustomer(postPayload, refreshAccessToken);
         setCustID(result.data.cust_id);
@@ -94,6 +96,7 @@ function CustomerForm({ mode = "add" }) {
           phone: phone || null,
           email: email || null,
           address: address ? address.trim() : null,
+          changed_by: username,
         };
         await putCustomerById(id, putPayload, refreshAccessToken);
       }

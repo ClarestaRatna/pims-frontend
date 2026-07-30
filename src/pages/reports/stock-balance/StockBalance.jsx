@@ -135,15 +135,21 @@ function StockBalance() {
       <div className="table-responsive">
         <table className="table table-hover border">
           <thead className="table-primary">
-            <tr style={{ textAlign: "center", verticalAlign: "middle" }}>
+            <tr
+              style={{
+                textAlign: "center",
+                verticalAlign: "middle",
+                cursor: "pointer",
+              }}
+            >
               <th>Product No.</th>
               <th>Name</th>
               <th>Category</th>
-              <th>JNJ</th>
-              <th>INT</th>
-              <th>OnPO</th>
-              <th>OnSO</th>
-              <th>Total</th>
+              <th title="Jumlah stok di toko (JNJ)">JNJ</th>
+              <th title="Jumlah stok di gudang (INT)">INT</th>
+              <th title="Jumlah stok dalam proses pemesanan">OnPO</th>
+              <th title="Jumlah stok yang dipesan">OnSO</th>
+              <th title="Total keseluruhan stok (JNJ + INT)">Total</th>
             </tr>
           </thead>
           <tbody>

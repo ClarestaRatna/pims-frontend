@@ -1,7 +1,7 @@
 import React from "react";
 import Swal from "sweetalert2";
 
-function useDeleteData(deleteAPI, refreshData, onRefresh) {
+function useDeleteData(deleteAPI, refreshData, onRefresh, deletedBy) {
   const deleteHandler = React.useCallback(
     async (id) => {
       Swal.fire({
@@ -16,7 +16,7 @@ function useDeleteData(deleteAPI, refreshData, onRefresh) {
         if (result.isConfirmed) {
           try {
             // hapus di server; auto-refresh access token kalau 401 (unauthorized)
-            await deleteAPI(id, onRefresh);
+            await deleteAPI(id, onRefresh, deletedBy);
             if (refreshData) {
               // fetch ulang seluruh list dari server
               await refreshData(id);
@@ -34,7 +34,7 @@ function useDeleteData(deleteAPI, refreshData, onRefresh) {
         }
       });
     },
-    [onRefresh, refreshData, deleteAPI],
+    [onRefresh, refreshData, deleteAPI, deletedBy],
   );
   return deleteHandler;
 }

@@ -30,7 +30,7 @@ function PRForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   // State Header
   const [PRID, , setPRID] = useInput("");
@@ -279,8 +279,10 @@ function PRForm({ mode = "add" }) {
     if (listItem.length === 0) {
       return await alertError("Daftar item tidak boleh kosong!");
     }
+    const username = user?.username || user?.name || "";
     const payload = {
       request_date: date,
+      ...(isAdd ? { created_by: username } : { changed_by: username }),
       details: listItem.map((item) => ({
         product_id: item.product_id,
         required_date: item.required_date || null,
@@ -548,7 +550,9 @@ function PRForm({ mode = "add" }) {
                 // kolom actions
                 if (col === "actions") {
                   if (!canEdit) {
-                    return <span className="bg-secondary-subtle p-1">Terkunci</span>;
+                    return (
+                      <span className="bg-secondary-subtle p-1">Terkunci</span>
+                    );
                   }
                   return (
                     <div className="d-flex justify-content-center gap-1">

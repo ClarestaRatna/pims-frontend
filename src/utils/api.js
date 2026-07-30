@@ -392,9 +392,12 @@ const patchAPI = async (endpoint, payload, onRefresh) => {
 const updateUserPassword = (id, payload, onRefresh) =>
   patchAPI(`/users/${id}/password`, payload, onRefresh);
 
-const deleteAPIById = async (endpoint, id, onRefresh) => {
+const deleteAPIById = async (endpoint, id, onRefresh, deleted_by) => {
+  const query = deleted_by
+    ? `?deleted_by=${encodeURIComponent(deleted_by)}`
+    : "";
   const response = await authorizedFetch(
-    `${BASE_URL}${endpoint}/${encodeURIComponent(id)}`,
+    `${BASE_URL}${endpoint}/${encodeURIComponent(id)}${query}`,
     {
       method: "DELETE",
     },
@@ -415,27 +418,33 @@ const deleteAPIById = async (endpoint, id, onRefresh) => {
   }
   return { success: true, message: "Data deleted successfully" };
 };
-const deletePurchaseOrderById = (id, onRefresh) =>
-  deleteAPIById("/purchase-orders", id, onRefresh);
-const deleteInvoiceVerificationById = (id, onRefresh) =>
-  deleteAPIById("/invoice-verification", id, onRefresh);
-const deletePurchaseRequisitionById = (id, onRefresh) =>
-  deleteAPIById("/purchase-requisitions", id, onRefresh);
-const deleteDeliveryOrderById = (id, onRefresh) =>
-  deleteAPIById("/delivery-orders", id, onRefresh);
-const deleteStockTransferById = (id, onRefresh) =>
-  deleteAPIById("/stock-transfer", id, onRefresh);
-const deleteGoodsReceiptById = (id, onRefresh) =>
-  deleteAPIById("/goods-receipts", id, onRefresh);
-const deleteStockAdjustmentById = (id, onRefresh) =>
-  deleteAPIById("/stock-adjustments", id, onRefresh);
-const deleteSalesOrderById = (id, onRefresh) =>
-  deleteAPIById("/sales-orders", id, onRefresh);
-const deleteUnitConversionById = (product_id, conversion_id, onRefresh) =>
+const deletePurchaseOrderById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/purchase-orders", id, onRefresh, deleted_by);
+const deleteInvoiceVerificationById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/invoice-verification", id, onRefresh, deleted_by);
+const deletePurchaseRequisitionById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/purchase-requisitions", id, onRefresh, deleted_by);
+const deleteDeliveryOrderById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/delivery-orders", id, onRefresh, deleted_by);
+const deleteStockTransferById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/stock-transfer", id, onRefresh, deleted_by);
+const deleteGoodsReceiptById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/goods-receipts", id, onRefresh, deleted_by);
+const deleteStockAdjustmentById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/stock-adjustments", id, onRefresh, deleted_by);
+const deleteSalesOrderById = (id, onRefresh, deleted_by) =>
+  deleteAPIById("/sales-orders", id, onRefresh, deleted_by);
+const deleteUnitConversionById = (
+  product_id,
+  conversion_id,
+  onRefresh,
+  deleted_by,
+) =>
   deleteAPIById(
     `/products/${product_id}/conversions`,
     conversion_id,
     onRefresh,
+    deleted_by,
   );
 
 // Laporan

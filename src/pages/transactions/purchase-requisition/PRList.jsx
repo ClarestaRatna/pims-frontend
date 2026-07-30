@@ -17,7 +17,7 @@ import useSearchFilter from "../../../hooks/useSearchFilter";
 
 function PRList() {
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
 
@@ -57,6 +57,7 @@ function PRList() {
         previous.filter((item) => item.pr_id !== deletedId),
       ),
     refreshAccessToken,
+    user?.username || user?.name || "",
   );
   if (loading) {
     return <div className="p-5">Loading data...</div>;

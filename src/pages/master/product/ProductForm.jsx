@@ -33,7 +33,7 @@ function ProductForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   const [stockCode, , setStockCode] = useInput("");
   const [category, categoryChangeHandler, setCategory] = useInput("");
@@ -104,12 +104,17 @@ function ProductForm({ mode = "add" }) {
     }
 
     if (!conv.isNew) {
+      const username = user?.username || user?.name || "";
       try {
         setSavingConversion(true);
         await putUnitConvesionById(
           id,
           conv.conversion_id,
-          { unit_id: conv.unit_id, volume: parseInt(conv.volume) },
+          {
+            unit_id: conv.unit_id,
+            volume: parseInt(conv.volume),
+            changed_by: username,
+          },
           refreshAccessToken,
         );
       } catch (error) {
@@ -224,6 +229,7 @@ function ProductForm({ mode = "add" }) {
       return;
     }
     try {
+      const username = user?.username || user?.name || "";
       if (isAdd) {
         const postPayload = {
           first_description: description,
@@ -239,6 +245,7 @@ function ProductForm({ mode = "add" }) {
           full_description: fullDescription,
           min_stock: parseInt(minStock),
           status: true,
+          created_by: username,
         };
         const result = await postProduct(postPayload, refreshAccessToken);
         const newProductId = result.data.product_id;
@@ -247,7 +254,11 @@ function ProductForm({ mode = "add" }) {
         for (const conv of conversion) {
           await postUnitConversion(
             newProductId,
-            { unit_id: conv.unit_id, volume: conv.volume },
+            {
+              unit_id: conv.unit_id,
+              volume: conv.volume,
+              created_by: username,
+            },
             refreshAccessToken,
           );
         }
@@ -265,13 +276,18 @@ function ProductForm({ mode = "add" }) {
             : null,
           full_description: fullDescription,
           min_stock: parseInt(minStock),
+          changed_by: username,
         };
         await putProductById(id, putPayload, refreshAccessToken);
         const newConversions = conversion.filter((conv) => conv.isNew);
         for (const conv of newConversions) {
           await postUnitConversion(
             id,
-            { unit_id: conv.unit_id, volume: conv.volume },
+            {
+              unit_id: conv.unit_id,
+              volume: conv.volume,
+              created_by: username,
+            },
             refreshAccessToken,
           );
         }

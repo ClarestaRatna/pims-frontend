@@ -1,3 +1,4 @@
+import React from "react";
 import DataTable from "../../../components/ui/DataTable";
 import ActionButton from "../../../components/ui/ActionButton";
 import useSearchFilter from "../../../hooks/useSearchFilter";
@@ -10,9 +11,11 @@ import useDeleteData from "../../../hooks/useDeleteData";
 import useFetchData from "../../../hooks/useFetchData";
 import { deleteStockTransferById, getStockTransfer } from "../../../utils/api";
 import SelectFilter from "../../../components/ui/SelectFilter";
+import AuthContext from "../../../contexts/AuthContext";
 
 function STList() {
   const navigate = useNavigate();
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
   const [data, loading, fetchData] = useFetchData(getStockTransfer);
   const columns = [
     "st_id",
@@ -38,7 +41,12 @@ function STList() {
     do_id: DONo,
   };
   const filteredData = dataFilter(data, filters);
-  const deleteHandler = useDeleteData(deleteStockTransferById, fetchData);
+  const deleteHandler = useDeleteData(
+    deleteStockTransferById,
+    fetchData,
+    refreshAccessToken,
+    user?.username || user?.name || "",
+  );
   if (loading) {
     return <div className="p-5">Loading data...</div>;
   }

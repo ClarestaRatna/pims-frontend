@@ -22,7 +22,7 @@ function LocationForm({ mode = "add" }) {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { refreshAccessToken } = React.useContext(AuthContext);
+  const { refreshAccessToken, user } = React.useContext(AuthContext);
 
   const [locationID, , setLocationID] = useInput("");
   const [name, nameChangeHandler, setName] = useInput("");
@@ -76,6 +76,7 @@ function LocationForm({ mode = "add" }) {
       return;
     }
     try {
+      const username = user?.username || user?.name || "";
       if (isAdd) {
         const postPayload = {
           location_name: name,
@@ -83,6 +84,7 @@ function LocationForm({ mode = "add" }) {
           contact_person: contactPerson,
           phone: phone,
           status: true,
+          created_by: username,
         };
         const result = await postLocation(postPayload, refreshAccessToken);
         setLocationID(result.data.location_id);
@@ -92,6 +94,7 @@ function LocationForm({ mode = "add" }) {
           address: address,
           contact_person: contactPerson,
           phone: phone,
+          changed_by: username,
         };
         await putLocationById(id, putPayload, refreshAccessToken);
       }

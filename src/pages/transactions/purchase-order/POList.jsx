@@ -74,7 +74,12 @@ function POList() {
       alertError("Terjadi kesalahan: " + error.message);
     }
   };
-  const deleteHandler = useDeleteData(deletePurchaseOrderById, fetchData);
+  const deleteHandler = useDeleteData(
+    deletePurchaseOrderById,
+    fetchData,
+    refreshAccessToken,
+    user?.username || user?.name || "",
+  );
   if (loading) {
     return <div className="p-5">Loading data...</div>;
   }
