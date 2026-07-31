@@ -119,7 +119,7 @@ function AuditTrailResult() {
                 <th>Transaction No.</th>
                 <th>Transaction Type</th>
                 <th>Done By</th>
-                <th>Jenis Perbuatan</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
