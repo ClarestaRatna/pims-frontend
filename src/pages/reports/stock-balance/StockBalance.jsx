@@ -71,6 +71,7 @@ function StockBalance() {
       { header: "OnPO", key: "on_po", width: 10 },
       { header: "OnSO", key: "on_so", width: 10 },
       { header: "Total", key: "total", width: 10 },
+      { header: "", key: "base_unit", width: 12 },
     ];
 
     sortedData.forEach((row, index) => {
@@ -84,6 +85,7 @@ function StockBalance() {
         on_po: parseFloat(row.on_po) || 0,
         on_so: parseFloat(row.on_so) || 0,
         total: parseFloat(row.total) || 0,
+        base_unit: row.base_unit || "-",
       });
     });
 
@@ -150,6 +152,7 @@ function StockBalance() {
               <th title="Jumlah stok dalam proses pemesanan">OnPO</th>
               <th title="Jumlah stok yang dipesan">OnSO</th>
               <th title="Total keseluruhan stok (JNJ + INT)">Total</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -165,7 +168,9 @@ function StockBalance() {
                   <td>{row.product_id || "-"}</td>
                   <td>{row.product_name || "-"}</td>
                   <td>{row.category || "-"}</td>
-                  <td className="text-end">{parseFloat(row.jnj).toLocaleString("id-ID")}</td>
+                  <td className="text-end">
+                    {parseFloat(row.jnj).toLocaleString("id-ID")}
+                  </td>
                   <td className="text-end">
                     {parseFloat(row.int) > 0 ? (
                       <button
@@ -179,9 +184,16 @@ function StockBalance() {
                       parseFloat(row.int).toLocaleString("id-ID")
                     )}
                   </td>
-                  <td className="text-end">{parseFloat(row.on_po).toLocaleString("id-ID")}</td>
-                  <td className="text-end">{parseFloat(row.on_so).toLocaleString("id-ID")}</td>
-                  <td className="text-end">{parseFloat(row.total).toLocaleString("id-ID")}</td>
+                  <td className="text-end">
+                    {parseFloat(row.on_po).toLocaleString("id-ID")}
+                  </td>
+                  <td className="text-end">
+                    {parseFloat(row.on_so).toLocaleString("id-ID")}
+                  </td>
+                  <td className="text-end">
+                    {parseFloat(row.total).toLocaleString("id-ID")}
+                  </td>
+                  <td>{row.base_unit || "-"}</td>
                 </tr>
               ))
             )}
