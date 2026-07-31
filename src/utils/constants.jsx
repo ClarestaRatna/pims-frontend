@@ -268,6 +268,10 @@ export const role_menu = {
           path: "/reports/purchasing",
         },
         {
+          label: "Inventory Report",
+          path: "/reports/inventory",
+        },
+        {
           label: "Inventory Ledger",
           path: "/reports/inventory-ledger",
         },
@@ -286,6 +290,11 @@ export const role_menu = {
         {
           label: "Purchasing Report Result",
           path: "/reports/purchasing/result",
+          hidden: true,
+        },
+        {
+          label: "Inventory Report Result",
+          path: "/reports/inventory/result",
           hidden: true,
         },
         {
@@ -704,6 +713,10 @@ export const role_menu = {
       icon: <FaFile />,
       items: [
         {
+          label: "Inventory Report",
+          path: "/reports/inventory",
+        },
+        {
           label: "Inventory Ledger",
           path: "/reports/inventory-ledger",
         },
@@ -714,6 +727,11 @@ export const role_menu = {
         {
           label: "Stock Adjustment",
           path: "/reports/stock-adjustment",
+        },
+        {
+          label: "Inventory Report Result",
+          path: "/reports/inventory/result",
+          hidden: true,
         },
         {
           label: "Inventory Ledger Result",

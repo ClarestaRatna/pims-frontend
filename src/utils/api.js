@@ -462,6 +462,8 @@ const getAuditTrailReport = (params, onRefresh) =>
   getAPI("/reports/audit-trail", onRefresh, params || {});
 const getAuditTrailEntityTypes = (onRefresh) =>
   getAPI("/reports/audit-trail/entity-types", onRefresh, {});
+const getInventoryReport = (params, onRefresh) =>
+  getAPI("/reports/inventory", onRefresh, params || {});
 
 const getNotifications = (onRefresh) => getAPI("/notifications", onRefresh, {});
 
@@ -633,6 +635,7 @@ export {
   getStockAdjustmentReport,
   getAuditTrailReport,
   getAuditTrailEntityTypes,
+  getInventoryReport,
 };
 
 // Authencation and Authorization Needs
