@@ -13,7 +13,7 @@ function LocationList() {
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  
+
   const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = [
@@ -74,6 +74,7 @@ function LocationList() {
               }
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/master/location/add")}

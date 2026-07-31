@@ -13,7 +13,7 @@ function ProductList() {
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  
+
   const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = [
@@ -78,6 +78,7 @@ function ProductList() {
               onEdit={() => navigate(`/master/product/edit/${item.product_id}`)}
             />
           )}
+          numericColumns={["min_stock"]}
         />
       }
       onAdd={() => navigate("/master/product/add")}

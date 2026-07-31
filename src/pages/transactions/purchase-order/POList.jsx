@@ -151,6 +151,7 @@ function POList() {
               onCancel={() => cancelHandler(item.po_id)}
             />
           )}
+          numericColumns={["total_weight", "grand_total"]}
         />
       }
       onAdd={

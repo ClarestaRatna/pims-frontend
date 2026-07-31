@@ -107,6 +107,7 @@ function PRList() {
               onDelete={() => deleteHandler(item.pr_id)}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/transactions/purchase-requisition/add")}

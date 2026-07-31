@@ -1,4 +1,4 @@
-function DataRow({ columns = [], item, onAction }) {
+function DataRow({ columns = [], item, onAction, numericColumns = [] }) {
   // ubah boolean ke string
   const renderCell = (col) => {
     const value = item[col];
@@ -10,7 +10,12 @@ function DataRow({ columns = [], item, onAction }) {
   return (
     <tr className="align-top">
       {columns.map((col, index) => (
-        <td key={index}>{renderCell(col)}</td>
+        <td
+          key={index}
+          className={numericColumns.includes(col) ? "text-end" : ""}
+        >
+          {renderCell(col)}
+        </td>
       ))}
       {onAction && <td>{onAction(item)}</td>}
       {/* saat ada item atau baris data,

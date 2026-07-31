@@ -103,7 +103,7 @@ function AuditTrailResult() {
                   className="text-secondary pe-3"
                   style={{ backgroundColor: "#eef4ff" }}
                 >
-                  Dilakukan Oleh
+                  Done By
                 </td>
                 <td style={{ backgroundColor: "#eef4ff" }}>: {actor}</td>
               </tr>
@@ -112,13 +112,13 @@ function AuditTrailResult() {
         </div>
 
         <div className="table-responsive">
-          <table className="table table-hover border">
+          <table className="table table-hover table-bordered">
             <thead className="table-primary">
               <tr style={{ textAlign: "center", verticalAlign: "middle" }}>
-                <th>Tanggal Aktivitas</th>
+                <th>Date</th>
+                <th>Transaction No.</th>
                 <th>Transaction Type</th>
-                <th>Nomor Transaksi</th>
-                <th>Dilakukan Oleh</th>
+                <th>Done By</th>
                 <th>Jenis Perbuatan</th>
               </tr>
             </thead>
@@ -131,10 +131,10 @@ function AuditTrailResult() {
                 </tr>
               ) : (
                 data.map((row, index) => (
-                  <tr key={index} style={{ textAlign: "center" }}>
+                  <tr key={index}>
                     <td>{row.activity_date || "-"}</td>
-                    <td>{row.entity_type || "-"}</td>
                     <td>{row.entity_id || "-"}</td>
+                    <td>{row.entity_type || "-"}</td>
                     <td>{row.actor || "-"}</td>
                     <td>{actionBadge(row.action)}</td>
                   </tr>

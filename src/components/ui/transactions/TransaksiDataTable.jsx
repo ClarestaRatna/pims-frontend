@@ -9,9 +9,10 @@ function TransactionDataTable({
   label,
   actionCell,
   message,
+  numericColumns = [],
 }) {
   return (
-    <div className="table-responsive border rounded bg-white">
+    <div className="table-responsive table-bordered rounded bg-white">
       <table className="table table-hover text-center align-middle mb-0">
         <thead
           className="table-light text-secondary"
@@ -50,6 +51,7 @@ function TransactionDataTable({
                 item={item}
                 onCheckbox={onCheckbox}
                 actionCell={actionCell}
+                numericColumns={numericColumns}
               />
             ))
           )}

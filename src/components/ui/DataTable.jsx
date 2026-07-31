@@ -1,8 +1,8 @@
 // Tabel di list transaksi
 import DataRow from "./DataRow";
-function DataTable({ headers, data, columns, onAction }) {
+function DataTable({ headers, data, columns, onAction, numericColumns = [] }) {
   return (
-    <table className="table table-hover border">
+    <table className="table table-hover table-bordered">
       <thead className="table-primary">
         <tr className="align-top">
           {/* Perulangan untuk Header */}
@@ -19,6 +19,7 @@ function DataTable({ headers, data, columns, onAction }) {
             item={item}
             columns={columns}
             onAction={onAction}
+            numericColumns={numericColumns}
           />
         ))}
       </tbody>

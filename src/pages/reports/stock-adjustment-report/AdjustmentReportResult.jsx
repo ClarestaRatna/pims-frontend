@@ -99,7 +99,7 @@ function StockAdjustmentReportResult() {
         </div>
 
         <div className="table-responsive">
-          <table className="table table-hover border">
+          <table className="table table-hover table-bordered">
             <thead className="table-primary">
               <tr style={{ textAlign: "center", verticalAlign: "middle" }}>
                 <th>No.</th>
@@ -135,8 +135,12 @@ function StockAdjustmentReportResult() {
                     <td>{row.product_id || "-"}</td>
                     <td>{row.product_name || "-"}</td>
                     <td>{row.unit_name || "-"}</td>
-                    <td>{parseFloat(row.current_stock) ?? "-"}</td>
-                    <td>{parseFloat(row.qty_change) ?? "-"}</td>
+                    <td className="text-end">
+                      {parseFloat(row.current_stock) ?? "-"}
+                    </td>
+                    <td className="text-end">
+                      {parseFloat(row.qty_change) ?? "-"}
+                    </td>
                     <td>{row.reason || "-"}</td>
                     <td>{row.created_by || "-"}</td>
                     <td>{row.created_at?.split("T")[0] || "-"}</td>

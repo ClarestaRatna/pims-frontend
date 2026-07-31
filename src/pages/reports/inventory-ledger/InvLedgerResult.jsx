@@ -122,7 +122,7 @@ function InventoryLedgerResult() {
         </div>
 
         <div className="table-responsive">
-          <table className="table table-hover border">
+          <table className="table table-hover table-bordered">
             <thead className="table-primary">
               <tr style={{ textAlign: "center", verticalAlign: "middle" }}>
                 <th>Date</th>
@@ -146,17 +146,17 @@ function InventoryLedgerResult() {
                     <td>{row.trans_date || ""}</td>
                     <td>{row.product_id || ""}</td>
                     <td>{row.ref_id || "Opening Balance"}</td>
-                    <td>
+                    <td className="text-end">
                       {parseFloat(row.qty_in) > 0
                         ? parseFloat(row.qty_in).toLocaleString("id-ID")
                         : ""}
                     </td>
-                    <td>
+                    <td className="text-end">
                       {parseFloat(row.qty_out) > 0
                         ? parseFloat(row.qty_out).toLocaleString("id-ID")
                         : ""}
                     </td>
-                    <td>
+                    <td className="text-end">
                       {parseFloat(row.qty_balance).toLocaleString("id-ID")}
                     </td>
                   </tr>

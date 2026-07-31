@@ -133,7 +133,7 @@ function StockBalance() {
 
       {/* Table */}
       <div className="table-responsive">
-        <table className="table table-hover border">
+        <table className="table table-hover table-bordered">
           <thead className="table-primary">
             <tr
               style={{
@@ -165,8 +165,8 @@ function StockBalance() {
                   <td>{row.product_id || "-"}</td>
                   <td>{row.product_name || "-"}</td>
                   <td>{row.category || "-"}</td>
-                  <td>{parseFloat(row.jnj).toLocaleString("id-ID")}</td>
-                  <td>
+                  <td className="text-end">{parseFloat(row.jnj).toLocaleString("id-ID")}</td>
+                  <td className="text-end">
                     {parseFloat(row.int) > 0 ? (
                       <button
                         type="button"
@@ -179,9 +179,9 @@ function StockBalance() {
                       parseFloat(row.int).toLocaleString("id-ID")
                     )}
                   </td>
-                  <td>{parseFloat(row.on_po).toLocaleString("id-ID")}</td>
-                  <td>{parseFloat(row.on_so).toLocaleString("id-ID")}</td>
-                  <td>{parseFloat(row.total).toLocaleString("id-ID")}</td>
+                  <td className="text-end">{parseFloat(row.on_po).toLocaleString("id-ID")}</td>
+                  <td className="text-end">{parseFloat(row.on_so).toLocaleString("id-ID")}</td>
+                  <td className="text-end">{parseFloat(row.total).toLocaleString("id-ID")}</td>
                 </tr>
               ))
             )}

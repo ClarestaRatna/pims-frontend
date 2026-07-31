@@ -581,6 +581,7 @@ function SOForm({ mode = "add" }) {
                 }
                 return item[col] || "";
               }}
+              numericColumns={["order_qty", "base_unit_qty", "outstanding_qty"]}
             />
           </div>
         </FormTransactionContainer>

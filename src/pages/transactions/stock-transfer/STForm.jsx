@@ -456,6 +456,7 @@ function STForm({ mode = "add" }) {
                 }
                 return item[col] || "-";
               }}
+              numericColumns={["qty", "do_total_qty"]}
             />
           </div>
         </FormTransactionContainer>

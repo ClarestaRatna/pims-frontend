@@ -86,6 +86,7 @@ function SAList() {
               onDelete={() => deleteHandler(item.adj_id, "/stock-adjustment")}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/transactions/stock-adjustment/add")}

@@ -83,6 +83,7 @@ function DOList() {
               onDelete={() => deleteHandler(item.do_id, "/delivery-order")}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={

@@ -552,6 +552,7 @@ function DOForm({ mode = "add" }) {
                 }
                 return item[col] || "-";
               }}
+              numericColumns={["qty", "total"]}
             />
           </div>
         </FormTransactionContainer>

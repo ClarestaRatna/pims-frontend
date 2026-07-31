@@ -500,6 +500,7 @@ function SAForm({ mode = "add" }) {
                 }
                 return item[col] ?? "-";
               }}
+              numericColumns={["current_stock", "qty_change"]}
             />
           </div>
         </FormTransactionContainer>

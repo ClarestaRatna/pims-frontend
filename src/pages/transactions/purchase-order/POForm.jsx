@@ -1026,6 +1026,14 @@ function POForm({ mode = "add" }) {
                 }
                 return item[col] ?? "-";
               }}
+              numericColumns={[
+                "qty",
+                "base_unit_qty",
+                "item_weight",
+                "price",
+                "subtotal",
+                "received_qty",
+              ]}
             />
 
             {/* Summary */}

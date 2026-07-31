@@ -60,6 +60,7 @@ function CategoryList() {
               }
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/master/category/add")}

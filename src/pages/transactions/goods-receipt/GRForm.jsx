@@ -269,7 +269,7 @@ function GRForm({ mode = "add" }) {
             (p) => p.product_id === item.product_id,
           );
           return {
-            // nama dari FE (yg disimpan ke listItem) : dari field JSON di json_build_object 
+            // nama dari FE (yg disimpan ke listItem) : dari field JSON di json_build_object
             category_id: item.category_name,
             product_id: item.product_id,
             full_description: item.product_name,
@@ -790,6 +790,12 @@ function GRForm({ mode = "add" }) {
                 }
                 return item[col] ?? "-";
               }}
+              numericColumns={[
+                "ball_qty",
+                "qty_per_ball",
+                "qty",
+                "received_weight",
+              ]}
             />
           </div>
         </FormTransactionContainer>

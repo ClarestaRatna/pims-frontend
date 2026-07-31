@@ -154,7 +154,7 @@ function PurchaseReportResult() {
 
         <div className="table-responsive">
           {isFreight ? (
-            <table className="table table-hover border">
+            <table className="table table-hover table-bordered">
               <thead className="table-primary">
                 <tr style={{ textAlign: "center", verticalAlign: "middle" }}>
                   <th>No.</th>
@@ -180,20 +180,20 @@ function PurchaseReportResult() {
                       <td>{row.date?.split("T")[0] || "-"}</td>
                       <td>{row.supplier_name || "-"}</td>
                       <td>{row.description || "-"}</td>
-                      <td>{rupiah(row.total)}</td>
+                      <td className="text-end">{rupiah(row.total)}</td>
                     </tr>
                   ))
                 )}
                 {data.length > 0 && (
                   <tr className="fw-bold">
                     <td colSpan={5}>Grand Total</td>
-                    <td>{rupiah(grandTotal)}</td>
+                    <td className="text-end">{rupiah(grandTotal)}</td>
                   </tr>
                 )}
               </tbody>
             </table>
           ) : (
-            <table className="table table-hover border">
+            <table className="table table-hover table-bordered">
               <thead className="table-primary">
                 <tr style={{ textAlign: "center", verticalAlign: "middle" }}>
                   <th>No.</th>
@@ -226,9 +226,9 @@ function PurchaseReportResult() {
                       <td>{row.product_id || "-"}</td>
                       <td>{row.product_name || "-"}</td>
                       <td>{row.unit_name || "-"}</td>
-                      <td>{parseFloat(row.invoice_qty) || 0}</td>
-                      <td>{rupiah(row.invoice_price)}</td>
-                      <td>{rupiah(row.total)}</td>
+                      <td className="text-end">{parseFloat(row.invoice_qty) || 0}</td>
+                      <td className="text-end">{rupiah(row.invoice_price)}</td>
+                      <td className="text-end">{rupiah(row.total)}</td>
                       <td>{row.payment_type || "-"}</td>
                     </tr>
                   ))
@@ -236,7 +236,7 @@ function PurchaseReportResult() {
                 {data.length > 0 && (
                   <tr className="fw-bold">
                     <td colSpan={9}>Grand Total</td>
-                    <td>{rupiah(grandTotal)}</td>
+                    <td className="text-end">{rupiah(grandTotal)}</td>
                     <td></td>
                   </tr>
                 )}

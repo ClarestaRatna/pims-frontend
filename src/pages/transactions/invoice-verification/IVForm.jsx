@@ -751,6 +751,14 @@ function IVForm({ mode = "add" }) {
                   }
                   return item[col] ?? "-";
                 }}
+                numericColumns={[
+                  "qty",
+                  "price",
+                  "amount",
+                  "invoice_qty",
+                  "invoice_price",
+                  "invoice_amount",
+                ]}
               />
             ) : (
               <div className="border rounded p-3 bg-white">

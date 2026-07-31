@@ -13,7 +13,7 @@ function UnitList() {
   const { refreshAccessToken } = React.useContext(AuthContext);
   const [data, setData] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
-  
+
   const [keyword, setKeyword] = useSearchFilter("q");
 
   const columns = ["unit_id", "unit_name"];
@@ -58,6 +58,7 @@ function UnitList() {
               onEdit={() => navigate(`/master/unit/edit/${item.unit_id}`)}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/master/unit/add")}

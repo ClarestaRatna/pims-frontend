@@ -82,6 +82,7 @@ function SupplierList() {
               }
             />
           )}
+          numericColumns={["purchase_moq", "lead_time_days"]}
         />
       }
       onAdd={() => navigate("/master/supplier/add")}

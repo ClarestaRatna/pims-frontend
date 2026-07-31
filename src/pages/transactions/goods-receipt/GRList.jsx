@@ -109,6 +109,7 @@ function GRList() {
               onDelete={() => deleteHandler(item.gr_id, "/goods-receipt")}
             />
           )}
+          numericColumns={["total_weight"]}
         />
       }
       onAdd={

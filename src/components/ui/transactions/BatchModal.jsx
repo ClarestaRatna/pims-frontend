@@ -101,7 +101,7 @@ function BatchModal({
               </p>
             ) : (
               <div className="table-responsive">
-                <table className="table table-hover border text-center align-middle">
+                <table className="table table-hover table-bordered text-center align-middle">
                   <thead className="table-primary">
                     <tr>
                       <th>GR No.</th>

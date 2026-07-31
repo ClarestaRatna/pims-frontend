@@ -114,6 +114,7 @@ function SOList() {
               onDelete={() => deleteHandler(item.so_id)}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={canModify ? () => navigate("/transactions/sales-order/add") : null}

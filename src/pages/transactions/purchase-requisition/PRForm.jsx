@@ -585,6 +585,7 @@ function PRForm({ mode = "add" }) {
                 }
                 return item[col] || "";
               }}
+              numericColumns={["qty_requested", "fulfilled_qty"]}
             />
           </div>
         </FormTransactionContainer>

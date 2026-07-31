@@ -95,6 +95,7 @@ function STList() {
               onDelete={() => deleteHandler(item.st_id, "/stock-transfer")}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/transactions/stock-transfer/add")}

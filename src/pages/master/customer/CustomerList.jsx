@@ -60,6 +60,7 @@ function CustomerList() {
               onEdit={() => navigate(`/master/customer/edit/${item.cust_id}`)}
             />
           )}
+          numericColumns={[]}
         />
       }
       onAdd={() => navigate("/master/customer/add")}

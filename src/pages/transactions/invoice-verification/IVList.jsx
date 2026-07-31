@@ -113,6 +113,7 @@ function IVList() {
               }
             />
           )}
+          numericColumns={["total_invoice", "total_freight"]}
         />
       }
       onAdd={() => navigate("/transactions/invoice-verification/add")}
