@@ -280,6 +280,10 @@ export const role_menu = {
           path: "/reports/stock-adjustment",
         },
         {
+          label: "Audit Trail",
+          path: "/reports/audit-trail",
+        },
+        {
           label: "Purchasing Report Result",
           path: "/reports/purchasing/result",
           hidden: true,
@@ -292,6 +296,11 @@ export const role_menu = {
         {
           label: "Stock Adjustment Report Result",
           path: "/reports/stock-adjustment/result",
+          hidden: true,
+        },
+        {
+          label: "Audit Trail Result",
+          path: "/reports/audit-trail/result",
           hidden: true,
         },
       ],

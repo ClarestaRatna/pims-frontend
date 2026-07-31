@@ -47,10 +47,12 @@ import PurchaseReport from "./pages/reports/purchasing-report/PurchaseReport";
 import StockBalance from "./pages/reports/stock-balance/StockBalance";
 import InventoryLedger from "./pages/reports/inventory-ledger/InvLedger";
 import AdjustmentReport from "./pages/reports/stock-adjustment-report/AdjustmentReport";
+import AuditTrail from "./pages/reports/audit-trail/AuditTrail";
 
 import PurchaseReportResult from "./pages/reports/purchasing-report/PurchaseReportResult";
 import InventoryLedgerResult from "./pages/reports/inventory-ledger/InvLedgerResult";
 import AdjustmentReportResult from "./pages/reports/stock-adjustment-report/AdjustmentReportResult";
+import AuditTrailResult from "./pages/reports/audit-trail/AuditTrailResult";
 
 import ThemeContext from "./contexts/ThemeContext";
 import AuthContext from "./contexts/AuthContext";
@@ -311,6 +313,11 @@ function App() {
             <Route
               path="/reports/stock-adjustment/result"
               element={<AdjustmentReportResult />}
+            />
+            <Route path="/reports/audit-trail" element={<AuditTrail />} />
+            <Route
+              path="/reports/audit-trail/result"
+              element={<AuditTrailResult />}
             />
           </Route>
         </Route>

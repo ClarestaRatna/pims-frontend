@@ -458,6 +458,10 @@ const getInventoryLedgerReport = (params, onRefresh) =>
   getAPI("/reports/inventory-ledger", onRefresh, params || {});
 const getStockAdjustmentReport = (params, onRefresh) =>
   getAPI("/reports/stock-adjustments", onRefresh, params || {});
+const getAuditTrailReport = (params, onRefresh) =>
+  getAPI("/reports/audit-trail", onRefresh, params || {});
+const getAuditTrailEntityTypes = (onRefresh) =>
+  getAPI("/reports/audit-trail/entity-types", onRefresh, {});
 
 const getNotifications = (onRefresh) => getAPI("/notifications", onRefresh, {});
 
@@ -627,6 +631,8 @@ export {
   getAvailableBatches,
   getInventoryLedgerReport,
   getStockAdjustmentReport,
+  getAuditTrailReport,
+  getAuditTrailEntityTypes,
 };
 
 // Authencation and Authorization Needs
