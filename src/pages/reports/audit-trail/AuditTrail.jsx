@@ -4,8 +4,7 @@ import useInput from "../../../hooks/useInput";
 import SelectGroup from "../../../components/ui/SelectGroup";
 import InputGroup from "../../../components/ui/InputGroup";
 import AuthContext from "../../../contexts/AuthContext";
-import { getAuditTrailEntityTypes, getUsers } from "../../../utils/api";
-import useFetchOptions from "../../../hooks/useFetchOptions";
+import { getAuditTrailEntityTypes } from "../../../utils/api";
 
 function AuditTrail() {
   const navigate = useNavigate();
@@ -14,17 +13,8 @@ function AuditTrail() {
   const [from, fromChangeHandler, setFrom] = useInput("");
   const [to, toChangeHandler, setTo] = useInput("");
   const [entityType, entityTypeChangeHandler, setEntityType] = useInput("");
-  const [actor, actorChangeHandler, setActor] = useInput("");
+  const [actor, , setActor] = useInput("");
   const [entityTypeOptions, setEntityTypeOptions] = React.useState([]);
-
-  const userOptions = useFetchOptions(
-    getUsers,
-    "username",
-    "username",
-    false,
-    refreshAccessToken,
-    "users",
-  );
 
   // ambil daftar jenus transaksi untuk dropdown filter
   React.useEffect(() => {
@@ -93,14 +83,6 @@ function AuditTrail() {
             value={entityType}
             onChange={entityTypeChangeHandler}
             options={entityTypeOptions}
-          />
-        </div>
-        <div className="mb-0">
-          <SelectGroup
-            label="Done By"
-            value={actor}
-            onChange={actorChangeHandler}
-            options={userOptions}
           />
         </div>
         <div className="d-flex justify-content-end gap-2 mt-2">
