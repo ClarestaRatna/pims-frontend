@@ -10,12 +10,10 @@ function InventoryReport() {
   const navigate = useNavigate();
   const { refreshAccessToken } = React.useContext(AuthContext);
 
-  const [basedOn, setBasedOn] = React.useState("stock");
   const [category, categoryChangeHandler, setCategory] = useInput("");
   const [product, productChangeHandler, setProduct] = useInput("");
   const [location, locationChangeHandler, setLocation] = useInput("");
 
-  // dropdown UI
   const categoryOptions = useFetchOptions(
     getCategories,
     "category_id",
@@ -40,14 +38,13 @@ function InventoryReport() {
     refreshAccessToken,
     "locations",
   );
-  // reset parameter
+
   const cancelHandler = () => {
     setCategory("");
     setProduct("");
     setLocation("");
-    setBasedOn("stock");
   };
-  // tampilkan hasil
+
   const viewHandler = () => {
     if (!location) {
       alert("Location wajib dipilih!");
@@ -55,7 +52,6 @@ function InventoryReport() {
     }
     const params = new URLSearchParams();
     params.set("location_id", location);
-    params.set("based_on", basedOn);
     if (category) {
       params.set("category_id", category);
     }
@@ -69,37 +65,6 @@ function InventoryReport() {
     <div className="container-fluid p-4">
       <h4 className="fw-bold mb-4">Inventory Report</h4>
       <div className="card p-4" style={{ maxWidth: "600px", margin: "0 auto" }}>
-        <div className="mb-3 mt-2">
-          <label className="form-label fw-bold-secondary d-block">
-            Based On
-          </label>
-          <div className="form-check form-check-inline">
-            <input
-              type="radio"
-              id="basedOnStock"
-              name="basedOn"
-              className="form-check-input"
-              checked={basedOn === "stock"}
-              onChange={() => setBasedOn("stock")}
-            />
-            <label htmlFor="basedOnStock" className="form-check-label">
-              Stock
-            </label>
-          </div>
-          <div className="form-check form-check-inline">
-            <input
-              type="radio"
-              id="basedOnStockValue"
-              name="basedOn"
-              className="form-check-input"
-              checked={basedOn === "stock_value"}
-              onChange={() => setBasedOn("stock_value")}
-            />
-            <label htmlFor="basedOnStockValue" className="form-check-label">
-              Stock Value
-            </label>
-          </div>
-        </div>
         <div className="mb-0">
           <SelectGroup
             label="Category"
@@ -116,7 +81,7 @@ function InventoryReport() {
             options={productOptions}
           />
         </div>
-        <div className="mb-0">
+        <div className="mb-3">
           <SelectGroup
             label="Location"
             value={location}

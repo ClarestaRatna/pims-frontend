@@ -4,9 +4,6 @@ import AuthContext from "../../../contexts/AuthContext";
 import { getInventoryReport, getLocations } from "../../../utils/api";
 import FormHeader from "../../../components/ui/FormHeader";
 
-const rupiah = (val) =>
-  new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2 }).format(val || 0);
-
 function InventoryReportResult() {
   const [searchParams] = useSearchParams();
   const { refreshAccessToken } = React.useContext(AuthContext);
@@ -15,14 +12,12 @@ function InventoryReportResult() {
   const [locationType, setLocationType] = React.useState(null);
   const [locationName, setLocationName] = React.useState("");
   const [loading, setLoading] = React.useState(true);
-  // query parameter
+
   const locationId = searchParams.get("location_id") || "";
   const categoryId = searchParams.get("category_id") || "";
   const productId = searchParams.get("product_id") || "";
-  const basedOn = searchParams.get("based_on") || "stock";
-  const isStockValue = basedOn === "stock_value";
 
-  // fetch nama lokasi
+  // ambil nama lokasi (buat ditampilkan di ringkasan filter)
   React.useEffect(() => {
     const fetchLocationName = async () => {
       try {
@@ -41,18 +36,15 @@ function InventoryReportResult() {
     }
   }, [locationId, refreshAccessToken]);
 
-  // fetch data
+  // ambil data laporan
   React.useEffect(() => {
     const fetchReport = async () => {
       try {
         setLoading(true);
-        const params = { location_id: locationId, based_on: basedOn };
-        if (categoryId) {
-          params.category_id = categoryId;
-        }
-        if (productId) {
-          params.product_id = productId;
-        }
+        const params = { location_id: locationId };
+        if (categoryId) params.category_id = categoryId;
+        if (productId) params.product_id = productId;
+
         const result = await getInventoryReport(params, refreshAccessToken);
         setLocationType(result.data.locationType);
         setData(result.data.rows || []);
@@ -66,20 +58,18 @@ function InventoryReportResult() {
     if (locationId) {
       fetchReport();
     }
-  }, [locationId, categoryId, productId, basedOn, refreshAccessToken]);
-  const grandTotal = React.useMemo(
-    () => data.reduce((sum, row) => sum + (parseFloat(row.total) || 0), 0),
-    [data],
-  );
+  }, [locationId, categoryId, productId, refreshAccessToken]);
+
   const exportPDF = () => {
     window.print();
   };
+
   if (loading) {
     return <div className="p-5">Loading laporan...</div>;
   }
+
   const isINT = locationType === "INT";
-  // jumlah kolom untuk colSpan pesan "Tidak ada data"
-  const colCount = (isINT ? 6 : 5) + (isStockValue ? 1 : 0);
+  const colCount = isINT ? 6 : 5;
 
   return (
     <div className="container-fluid p-0">
@@ -94,24 +84,10 @@ function InventoryReportResult() {
           >
             <tbody>
               <tr>
-                <td
-                  className="text-secondary pe-3"
-                  style={{ backgroundColor: "#eef4ff" }}
-                >
+                <td className="text-secondary pe-3" style={{ backgroundColor: "#eef4ff" }}>
                   Location
                 </td>
                 <td style={{ backgroundColor: "#eef4ff" }}>: {locationName}</td>
-              </tr>
-              <tr>
-                <td
-                  className="text-secondary pe-3"
-                  style={{ backgroundColor: "#eef4ff" }}
-                >
-                  Based On
-                </td>
-                <td style={{ backgroundColor: "#eef4ff" }}>
-                  : {isStockValue ? "Stock Value" : "Stock"}
-                </td>
               </tr>
             </tbody>
           </table>
@@ -133,7 +109,6 @@ function InventoryReportResult() {
                   <th className="text-end">Qty</th>
                 )}
                 <th>Unit</th>
-                {isStockValue && <th className="text-end">Total</th>}
               </tr>
             </thead>
             <tbody>
@@ -165,23 +140,10 @@ function InventoryReportResult() {
                       <td className="text-end">{parseFloat(row.qty) || 0}</td>
                     )}
                     <td>{row.unit_name || "-"}</td>
-                    {isStockValue && (
-                      <td className="text-end">{rupiah(row.total)}</td>
-                    )}
                   </tr>
                 ))
               )}
             </tbody>
-            {isStockValue && data.length > 0 && (
-              <tfoot>
-                <tr className="fw-bold">
-                  <td colSpan={colCount - 1} className="text-end">
-                    Grand Total
-                  </td>
-                  <td className="text-end">{rupiah(grandTotal)}</td>
-                </tr>
-              </tfoot>
-            )}
           </table>
         </div>
       </div>
